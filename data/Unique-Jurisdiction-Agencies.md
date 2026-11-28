@@ -2,10 +2,10 @@
 
 ## University + College Campus Polices
 
-As of November 2026, the campus-based law enforcement agencies with active agreements are all located in **Florida**, and each has a **Task Force Model** agreement.
+As of November 27, 2026, there are **17** campus-based law enforcement agencies with active 287(g) agreements. Each is located in **Florida**, and each signed a **Task Force Model** agreement.
 
 | Agency/University |	Primary Campus/Location | Signed Date | Jurisdiction Notes |
-| :--- | :--- | :---: | --- |
+| :------ | :--- | :---: | ------ |
 | [Florida Southwestern State College Police Department](https://www.fsw.edu/campuspolice#contact) | 8099 College Pkwy, Fort Myers, FL 33919 | April 15, 2025 |
 | [New College of Florida Police Department](https://www.ncf.edu/departments/campus-police/) | 501 College Drive, Sarasota, FL 34243 | April 15, 2025 |
 | [Tallahassee State College Police Department](https://www.tsc.fl.edu/about/college/administrative-services/campus-police/)	|	444 Appleyard Dr, Tallahassee, FL 32304 | April 15, 2025 |
@@ -23,3 +23,123 @@ As of November 2026, the campus-based law enforcement agencies with active agree
 | [District Board of Trustees of Pensacola State College](https://pensacolastate.edu/publicsafety/) |	1000 College Blvd, Pensacola, FL 32504 | September 09, 2025 | 
 | [University of South Florida Police Department](https://www.usf.edu/public-safety/university-police/) |	13152 USF Genshaft Drive, Tampa, FL 33620	| February 10, 2026 | "In September 2024, the University of South Florida leadership launched a significant initiative to improve Public Safety by centralizing and unifying its operations. This reorganization brought together Police Operations, Physical Security, and Emergency Management across USF Tampa and USF St. Petersburg, along with Key Shop services at USF Tampa." |
 | [Florida State University Police Department](https://police.fsu.edu/) | 830 West Jefferson St, Tallahassee, FL 32306 | February 18, 2026 | 
+
+---
+
+## State-Level Agencies
+
+As of November 27, 2026, there are **100** state-level law enforcement agencies with active 287(g) agreements. This includes:
+
+### 🔗 State Prison Systems
+
+The prison systems in **22** states + **1** territory.
+
+| Agency Name | Program Model | Signed |
+| :--- | :--- | :---: |
+| **Massachusetts** Department of Corrections | Jail Enforcement Model | 6/8/2020 |
+| **Georgia** Department of Corrections	| Jail Enforcement Model |	6/9/2020 |
+| **Arizona** Department of Corrections | Jail Enforcement Model |	6/16/2020 |
+| **Alaska** Department of Corrections | Warrant Service Officer | 7/24/2020 |
+| **Florida** Department of Corrections | Jail Enforcement Model | 8/21/2020 |
+| **Oklahoma** Department of Corrections | Jail Enforcement Model AND Warrant Service Officer | 2/25/2025 |
+| **Utah** Department of Corrections | Warrant Service Officer | 5/13/2025
+| **West Virginia** Division of Corrections and Rehabilitation | Warrant Service Officer | 6/5/2025 |
+| **Tennessee** Department of Corrections | Jail Enforcement Model | 6/16/2025 |
+| **Louisiana** Department of Public Safety & Corrections | Jail Enforcement Model | 7/24/2025
+| **South Dakota** Department of Corrections | Jail Enforcement Model AND Warrant Service Officer | 7/25/2025 AND 8/28/2025 |
+| **Indiana** Department of Corrections | Warrant Service Officer AND Jail Enforcement Model | 8/4/2025 AND 8/6/2025 |
+| **Nebraska** Department of Correctional Services | Jail Enforcement Model | 10/15/2025 |
+| **Arkansas** Department of Corrections | Jail Enforcement Model AND Warrant Service Officer | 12/2/2025 |
+|	**Commonwealth of the Northern Mariana Islands** Department of Corrections | Jail Enforcement Model | 1/26/2026 |
+| **Mississippi** Department of Corrections | Task Force Model AND Jail Enforcement Model AND Warrant Service Officer | 5/14/2026 |
+| **Alabama** Department of Corrections | Jail Enforcement Model | 7/22/2026 |
+| **Nevada** Department of Corrections | Warrant Service Officer | 7/28/2026 |
+| **Missouri** Department of Corrections | Warrant Service Officer | 8/1/2026 |
+| **South Carolina** Department of Corrections | Warrant Service Officer | 8/19/2026 |
+| **Montana** Department of Corrections | Warrant Service Officer | 8/25/2026 |
+| **Idaho** Department of Correction | Warrant Service Officer | 8/28/2026 |
+| **North Carolina** Department of Adult Correction | Warrant Service Officer | 9/29/2026 |
+
+---
+
+### 🚓 State Highway Patrols
+
+The highway patrol agencies in **7** states:
+
+| Agency Name | Program Model | Signed |
+| :--- | :--- | :---: |
+| **Florida** Highway Patrol, Department of Highway Safety and Motor Vehicles | Task Force Model |	2/7/2025 |
+| **Missouri** Highway Patrol | Task Force Model |	3/21/2025 |
+| **South Dakota** Highway Patrol | Task Force Model | 5/22/2025 |
+| **Wyoming** State Highway Patrol | Task Force Model |	7/24/2025 |
+| **Nebraska** State Patrol | Task Force Model |	8/28/2025 |
+| **Texas** Highway Patrol, Department of Public Safety | Task Force Model |	11/3/2025 |
+| **North Carolina** State Highway Patrol | Task Force Model |	9/27/2026 |
+
+---
+
+### ⚖️ Attorneys General, Departments of Justice + State Attorney Offices
+
+The attorneys general offices in **5** states/territories (Texas, Mississippi, Guam, Louisiana, and Indiana) + **8** other district/state attorney offices (labeled as state-level agreements by ICE).
+
+| State/Territory | Agency Name | Program Model | Signed |
+| :---: | :--- | :---: | :---: |
+| **Texas** | Office of the Attorney General | Task Force Model | 1/30/2025 |
+| **Mississippi** | Attorney General's Office | Task Force Model | 3/17/2025 |
+| **Florida** | Office of the State Attorney Sixth Judicial Circuit | Task Force Model | 8/28/2025 |
+| **Guam** | Attorney General's Office | Task Force Model | 9/22/2025 |
+| **Montana** | Department of Justice | Task Force Model | 3/5/2026 |
+| **Texas** | Johnson County District Attorney's Office | Task Force Model | 3/8/2026 |
+| **Florida** | Office of the State Attorney 20th Judicial Circuit | Task Force Model | 5/9/2026 |
+| **Arkansas** | 8th Judicial District South | Task Force Model | 7/23/2026 |
+| **Texas** | 32nd Judicial District Attorney's Office | Task Force Model | 7/29/2026 |
+| **Louisiana** | Department of Justice - Office of the Attorney General | Task Force Model | 7/30/2026 |
+| **Tennessee** | 23rd Judicial District Attorney's Office | Task Force Model | 8/27/2026 |
+| **Arkansas** | 6th Judicial District Prosecuting Attorney's Office | Task Force Model | 9/2/2026 |
+| **Arkansas** | 9th West Judicial District | Task Force Model | 9/2/2026 |
+| **Indiana** | Office of Attorney General | Task Force Model | 9/25/2026 |
+
+---
+
+### 🐟🦌 Fish + Wildlife Conservation
+
+| State/Territory | Agency Name | Program Model | Signed |
+| :---: | :--- | :---: | :---: |
+| **Florida** | Fish & Wildlife Conservation Commission | Task Force Model | 2/14/2025 |
+| **Louisiana** | Department of Wildlife & Fisheries | Task Force Model | 5/20/2025 |
+| **Mississippi** | Department of Wildlife Fisheries and Parks | Task Force Model | 6/29/2026 |
+
+---
+
+### 🪖 National + State Guards
+
+| State/Territory | Agency Name | Program Model | Signed |
+| :---: | :--- | :---: | :---: |
+| **Florida** | Florida State Guard | Task Force Model | 3/19/2025 |
+| **Florida** | Florida National Guard | Task Force Model | 4/2/2025 |
+| **Texas** | Texas National Guard | Task Force Model | 4/10/2025 |
+| **Louisiana** | Louisiana Military Department | Task Force Model | 5/20/2025
+| **West Virginia** | West Virginia National Guard | Task Force Model | 6/11/2025 |
+| **Arkansas** | Arkansas National Guard | Task Force Model | 11/4/2025
+
+---
+
+### 🎰🍺🚬 State Regulators 
+
+| State/Territory | Agency Name | Program Model | Signed |
+| :---: | :--- | :---: | :---: |
+| **Florida** | 🌳 Florida Department of Environmental Protection, Division of Law Enforcement | Task Force Model | 4/24/2025 |
+| **Florida** | 🎫 Florida Department of Lottery Services | Task Force Model | 4/24/2025 |
+| **Florida** | 🍺🚬 Florida Division of Alcoholic Beverages and Tobacco | Task Force Model | 4/24/2025 |
+| **Florida** | 🎰 Florida Gaming Control Commission | Task Force Model | 4/24/2025 |
+| **Louisiana** | 🍺🚬 Louisiana Alcohol and Tobacco Control  | Task Force Model | 4/24/2025 |
+| **Florida** | 🌳 Office of Agricultural Law Enforcement | Task Force Model | 6/11/2025 |
+| **North Carolina** | 🍺 Department of Public Safety - Alcohol Law Enforcement Division  | Task Force Model | 9/28/2026 |
+
+---
+
+
+
+
+
+
