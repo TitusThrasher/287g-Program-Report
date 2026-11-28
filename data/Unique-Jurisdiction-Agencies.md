@@ -1,8 +1,24 @@
 # Unique Jurisdiction Agencies with Active 287(g) Agreements
 
-## University + College Campus Polices
+**Municipal Agencies**:
+  - 🏫 [University and college campus PDs](#-campus-police)
+  - ✈️ [Airports](#%EF%B8%8F-airports)
 
-As of November 27, 2026, there are **17** campus-based law enforcement agencies with active 287(g) agreements. Each is located in **Florida**, and each signed a **Task Force Model** agreement.
+**State Agencies**:
+  - 🔗 [State prison + probation systems](#-state-prison-and-probation-systems)
+  - 🚓 [State highway patrols](#-state-highway-patrols)
+  - ⚖️ [AGs, State DOJs, and State Attorneys](#%EF%B8%8F-attorneys-general-departments-of-justice-and-state-attorney-offices)
+  - 🐟 [Fish and wildlife conservation](#-fish-and-wildlife-conservation)
+  - 🪖 [National and state guards](#-national-and-state-guards)
+  - 🍺 [State regulators](#-state-regulators)
+
+---
+
+## Municipal-Level Agencies
+
+### 🏫 Campus Police
+
+As of November 27, 2026, there are **17** university and college campus-based law enforcement agencies with active 287(g) agreements. Each is located in **Florida**, and each signed a **Task Force Model** agreement.
 
 | Agency/University |	Primary Campus/Location | Signed Date | Jurisdiction Notes |
 | :------ | :--- | :---: | ------ |
@@ -26,11 +42,16 @@ As of November 27, 2026, there are **17** campus-based law enforcement agencies 
 
 ---
 
+### ✈️ Airports
+
+
+---
+
 ## State-Level Agencies
 
-As of November 27, 2026, there are **100** state-level law enforcement agencies with active 287(g) agreements. This includes:
+As of November 27, 2026, there are approximately **100** state-level law enforcement agencies with active 287(g) agreements. This includes:
 
-### 🔗 State Prison Systems
+### 🔗 State Prison and Probation Systems
 
 The prison systems in **22** states + **1** territory.
 
@@ -78,7 +99,43 @@ The highway patrol agencies in **7** states:
 
 ---
 
-### ⚖️ Attorneys General, Departments of Justice + State Attorney Offices
+### 👮 State Police
+
+| Agency Name | Program Model | Signed |
+| :--- | :--- | :---: |
+| **Florida** Department of Law Enforcement | Task Force Model |	2/14/2025 |
+| **South Carolina** Law Enforcement Division | Task Force Model |	3/7/2025 |
+| **New Hampshire** State Police Department | Task Force Model | 4/25/2025 |
+| **Louisiana** State Police Department | Task Force Model | 5/20/2025 |
+| **Idaho** State Police Department | Task Force Model | 6/5/2025 |
+| **Arkansas** State Police Department | Task Force Model | 7/7/2025 |
+| **West Virginia** State Police Department | Task Force Model | 7/23/2025 |
+| **Indiana** State Police Department | Task Force Model | 8/4/2025 |
+
+
+---
+
+
+### 🛡️ Public Safety and Homeland Security
+
+| State/Territory | Agency Name | Program Model | Signed |
+| :---: | :--- | :---: | :---: |
+| **Oklahoma** | Oklahoma Department of Public Safety | Task Force Model |	2/18/2025 |
+| **Georgia** | Georgia Department of Public Safety | Task Force Model | 3/10/2025 |
+| **Iowa** | Iowa Department of Public Safety | Task Force Model | 3/26/20265 |
+| **Tennessee** | Tennessee Department of Safety and Homeland Security | Task Force Model | 5/13/2025 |
+| **Indiana** | Indiana Department of Homeland Security | Task Force Model | 8/4/2025 |
+| **South Carolina** | South Carolina Department of Public Safety | Task Force Model | 8/28/2025 |
+| **Mississippi** | Mississippi Department of Public Safety | Task Force Model | 12/8/2025 |
+| **Northern Mariana Islands** | CNMI Department of Public Safety | Task Force Model | 1/26/2026 |
+| **Arkansas** | Arkansas Division of Law Enforcement Standards and Training | Task Force Model | 2/10/2026 |
+| **Arkansas** | Arkansas Department of Public Safety | Task Force Model | 2/23/2026 |
+
+
+---
+
+
+### ⚖️ Attorneys General, Departments of Justice, and State Attorney Offices
 
 The attorneys general offices in **5** states/territories (Texas, Mississippi, Guam, Louisiana, and Indiana) + **8** other district/state attorney offices (labeled as state-level agreements by ICE).
 
@@ -101,7 +158,7 @@ The attorneys general offices in **5** states/territories (Texas, Mississippi, G
 
 ---
 
-### 🐟🦌 Fish + Wildlife Conservation
+### 🐟🦌 Fish and Wildlife Conservation
 
 | State/Territory | Agency Name | Program Model | Signed |
 | :---: | :--- | :---: | :---: |
@@ -111,16 +168,41 @@ The attorneys general offices in **5** states/territories (Texas, Mississippi, G
 
 ---
 
-### 🪖 National + State Guards
+### 🪖 National and State Guards
 
 | State/Territory | Agency Name | Program Model | Signed |
 | :---: | :--- | :---: | :---: |
-| **Florida** | Florida State Guard | Task Force Model | 3/19/2025 |
-| **Florida** | Florida National Guard | Task Force Model | 4/2/2025 |
-| **Texas** | Texas National Guard | Task Force Model | 4/10/2025 |
-| **Louisiana** | Louisiana Military Department | Task Force Model | 5/20/2025
-| **West Virginia** | West Virginia National Guard | Task Force Model | 6/11/2025 |
-| **Arkansas** | Arkansas National Guard | Task Force Model | 11/4/2025
+| **Florida** | State Guard | Task Force Model | 3/19/2025 |
+| **Florida** | National Guard | Task Force Model | 4/2/2025 |
+| **Texas** | National Guard | Task Force Model | 4/10/2025 |
+| **Louisiana** | Military Department | Task Force Model | 5/20/2025
+| **West Virginia** | National Guard | Task Force Model | 6/11/2025 |
+| **Arkansas** | National Guard | Task Force Model | 11/4/2025
+
+---
+
+### 🚭 Drug Task Forces
+
+| State/Territory | Agency Name | Program Model | Signed |
+| :---: | :--- | :---: | :---: |
+| **Arkansas** | 16th Judicial District Drug Task Force | Task Force Model | 9/22/2025 |
+| **Tennessee** | 25th Judicial District Drug Task Force | Task Force Model | 9/30/2026 |
+| **Oklahoma** | Oklahoma Bureau of Narcotics | Task Force Model | 2/18/2025 |
+
+---
+
+### 🔎 Criminal Investigation Agencies
+
+| State/Territory | Agency Name | Program Model | Signed |
+| :---: | :--- | :---: | :---: |
+| **Kansas** | Bureau of Investigation | Task Force Model | 2/18/2025 |
+| **Oklahoma** | Bureau of Investigation | Task Force Model | 2/18/2025 |
+| **South Dakota** | Division of Criminal Investigation | Task Force Model | 6/11/2025 |
+| **Florida** | Department of Financial Services, Criminal Investigation Division | Task Force Model | 7/24/2025 |
+| **Texas** | Department of Public Safety - Criminal Investigations Division | Task Force Model | 10/17/2025 |
+| **Arkansas** | Department of Public Safety - Crime Information Center | Task Force Model | 2/14/2026 |
+| **North Dakota** | Bureau of Criminal Investigation | Task Force Model | 7/20/2026 |
+| **North Carolina** | State Bureau of Investigation | Task Force Model | 10/1/2026 |
 
 ---
 
@@ -128,17 +210,22 @@ The attorneys general offices in **5** states/territories (Texas, Mississippi, G
 
 | State/Territory | Agency Name | Program Model | Signed |
 | :---: | :--- | :---: | :---: |
-| **Florida** | 🌳 Florida Department of Environmental Protection, Division of Law Enforcement | Task Force Model | 4/24/2025 |
-| **Florida** | 🎫 Florida Department of Lottery Services | Task Force Model | 4/24/2025 |
-| **Florida** | 🍺🚬 Florida Division of Alcoholic Beverages and Tobacco | Task Force Model | 4/24/2025 |
-| **Florida** | 🎰 Florida Gaming Control Commission | Task Force Model | 4/24/2025 |
-| **Louisiana** | 🍺🚬 Louisiana Alcohol and Tobacco Control  | Task Force Model | 4/24/2025 |
-| **Florida** | 🌳 Office of Agricultural Law Enforcement | Task Force Model | 6/11/2025 |
-| **North Carolina** | 🍺 Department of Public Safety - Alcohol Law Enforcement Division  | Task Force Model | 9/28/2026 |
+| **Florida** | Department of Environmental Protection, Division of Law Enforcement 🌳 | Task Force Model | 4/24/2025 |
+| **Florida** | Department of Lottery Services 🎫 | Task Force Model | 4/24/2025 |
+| **Florida** | Division of Alcoholic Beverages and Tobacco 🍺🚬 | Task Force Model | 4/24/2025 |
+| **Florida** | Gaming Control Commission 🎰 | Task Force Model | 4/24/2025 |
+| **Louisiana** | Alcohol and Tobacco Control 🍺🚬 | Task Force Model | 4/24/2025 |
+| **Louisiana** | Office of the State Fire Marshal 🚒 | Task Force Model | 5/20/2025 |
+| **Florida** | Office of Agricultural Law Enforcement 🌳 | Task Force Model | 6/11/2025 |
+| **Mississippi** | Office of the State Auditor 🧾 | Task Force Model | 9/22/2025 |
+| **North Carolina** | Department of Public Safety - Alcohol Law Enforcement Division 🍺  | Task Force Model | 9/28/2026 |
 
 ---
 
-
+> [!Note]
+> According to ICE's published list, other state-level agreements (i.e. records with "State" selected for the participating agency's 'TYPE', or level of government) include the '**Dalworthington Gardens Department of Public Safety**' in Texas. For the purposes of this report, this agreement was manually corrected to 'Municipality' to more accurately reflect the agency's local jurisdiction.
+>
+> The '**District Board of Trustees of Pensacola State College**', listed above under the [college campus police departments](#-campus-police), is technically listed by ICE as a state-level agency (whereas the rest of the campus PDs are listed as municipal agencies). 
 
 
 
