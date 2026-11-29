@@ -20,7 +20,7 @@
 
 ### 🏫 Campus Police
 
-As of November 27, 2026, there are **17** university and college campus-based law enforcement agencies with active 287(g) agreements. Each is located in **Florida**, and each signed a **Task Force Model** agreement.
+As of November 27, 2026, there are **18** university and college campus-based law enforcement agencies with active 287(g) agreements. Each is located in **Florida**, and each signed a **Task Force Model** agreement.
 
 | Agency/University |	Primary Campus/Location | Signed Date | Jurisdiction Notes |
 | :------ | :--- | :---: | ------ |
