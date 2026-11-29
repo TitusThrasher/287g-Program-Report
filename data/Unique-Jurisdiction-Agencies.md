@@ -10,6 +10,8 @@
   - ⚖️ [AGs, State DOJs, and State Attorneys](#%EF%B8%8F-attorneys-general-departments-of-justice-and-state-attorney-offices)
   - 🐟 [Fish and wildlife conservation](#-fish-and-wildlife-conservation)
   - 🪖 [National and state guards](#-national-and-state-guards)
+  - 🚭 [Drug task forces](#-drug-task-forces)
+  - 🔎 [Criminal investigation agencies](#-criminal-investigation-agencies)
   - 🍺 [State regulators](#-state-regulators)
 
 ---
@@ -44,6 +46,14 @@ As of November 27, 2026, there are **17** university and college campus-based la
 
 ### ✈️ Airports
 
+As of November 27, 2026, there are 3 airport police departments in **Florida** with active **Task Force Model** agreements.
+
+| Agency/Airport | Signed |
+| :--- | :---: |
+| Melbourne International Airport Police Department | 4/25/2025 |
+| Sanford Airport Police Department | 5/13/2025 |
+| Sarasota Manatee Airport Authority Police Department | 6/11/2025 |
+
 
 ---
 
@@ -62,17 +72,17 @@ The prison systems in **22** states + **1** territory.
 | **Arizona** Department of Corrections | Jail Enforcement Model |	6/16/2020 |
 | **Alaska** Department of Corrections | Warrant Service Officer | 7/24/2020 |
 | **Florida** Department of Corrections | Jail Enforcement Model | 8/21/2020 |
-| **Oklahoma** Department of Corrections | Jail Enforcement Model AND Warrant Service Officer | 2/25/2025 |
+| **Oklahoma** Department of Corrections | JEM and WSO| 2/25/2025 |
 | **Utah** Department of Corrections | Warrant Service Officer | 5/13/2025
 | **West Virginia** Division of Corrections and Rehabilitation | Warrant Service Officer | 6/5/2025 |
 | **Tennessee** Department of Corrections | Jail Enforcement Model | 6/16/2025 |
 | **Louisiana** Department of Public Safety & Corrections | Jail Enforcement Model | 7/24/2025
-| **South Dakota** Department of Corrections | Jail Enforcement Model AND Warrant Service Officer | 7/25/2025 AND 8/28/2025 |
-| **Indiana** Department of Corrections | Warrant Service Officer AND Jail Enforcement Model | 8/4/2025 AND 8/6/2025 |
+| **South Dakota** Department of Corrections | JEM and WSO | 7/25/2025, 8/28/2025 |
+| **Indiana** Department of Corrections | WSO and JEM | 8/4/2025, 8/6/2025 |
 | **Nebraska** Department of Correctional Services | Jail Enforcement Model | 10/15/2025 |
-| **Arkansas** Department of Corrections | Jail Enforcement Model AND Warrant Service Officer | 12/2/2025 |
-|	**Commonwealth of the Northern Mariana Islands** Department of Corrections | Jail Enforcement Model | 1/26/2026 |
-| **Mississippi** Department of Corrections | Task Force Model AND Jail Enforcement Model AND Warrant Service Officer | 5/14/2026 |
+| **Arkansas** Department of Corrections | JEM and WSO | 12/2/2025 |
+|	**Northern Mariana Islands** (CNMI) Department of Corrections | Jail Enforcement Model | 1/26/2026 |
+| **Mississippi** Department of Corrections | TFM, JEM, and WSO | 5/14/2026 |
 | **Alabama** Department of Corrections | Jail Enforcement Model | 7/22/2026 |
 | **Nevada** Department of Corrections | Warrant Service Officer | 7/28/2026 |
 | **Missouri** Department of Corrections | Warrant Service Officer | 8/1/2026 |
