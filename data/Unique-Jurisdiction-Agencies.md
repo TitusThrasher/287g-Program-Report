@@ -243,6 +243,45 @@ The attorneys general offices in **5** states/territories (Texas, Mississippi, G
 
 ---
 
+### State Agency Comparison Table
+
+| **State** | 🔗 Prisons |	🚓 Hwy Patrol | 👮 State Police |	🛡️ DPS/DHS |	⚖️ AGs & Prosecutors |	🐟 Fish & Wildlife |	🪖 National Guard |	🚭 Drug Task Forces |	🔎 Crim. Invest. |	🍺 Regulators |
+| ---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Florida** | ✓ | ✓ | ✓ | - | 2 | ✓ | ✓ </br>(+ State Guard) |	- | 1	| 5 |
+| **Arkansas** | ✓ | - | ✓ | ✓ | 3 | - | ✓ | 1 | 1 | - |
+| **Louisiana**  | ✓ | - | ✓ | - | 1 | ✓ | ✓ | - | - | 2 |
+| **Mississippi** | ✓ | - | - | ✓ | 1 | ✓ | - | - | - | 1 |
+| **Texas** | - | ✓ | - | - | 3 | - | ✓ | - | 1 | - |
+| **Indiana** | ✓ | - | ✓ | ✓ | 1 | - | - | - | - | - |
+| **Oklahoma** | ✓ | - | - | ✓ | 1 | - | - | 1 | 1 | - |
+| **North Carolina** | ✓ | ✓ | - | - | - | - | - | - | 1 | 1 |
+| **South Dakota** | ✓ | ✓ | - | - | - | - | - | - | 1 | - |
+| **Tennessee** | ✓ | - | - | ✓ | ✓ | - | - | 1 | - | - |
+| **South Carolina** | ✓ | - | ✓ | ✓ | - | - | - | - | - | - |
+| **West Virginia** | ✓ | - | ✓ | - | - | - | ✓ | - | - | - |
+| **Georgia** | ✓ | - | - | ✓ | - | - | - | - | - | - |
+| **Idaho** | ✓ | - | ✓ | - | - | - | - | - | - | - |
+| **Missouri** | ✓ | ✓ | - | - | - | - | - | - | - | - |
+| **Montana** | ✓ | - | - | - | 1 | - | - | - | - | - |
+| **Nebraska** | ✓ | ✓ | - | - | - | - | - | - | - | - |
+| **Northern Mariana Islands** | ✓ | - | - | ✓ | - | - | - | - | - | - |
+| **Alabama** | ✓ | - | - | - | - | - | - | - | - | - |
+| **Alaska** | ✓ | - | - | - | - | - | - | - | - | - |
+| **Arizona** | ✓ | - | - | - | - | - | - | - | - | - |
+| **Massachusetts** | ✓ | - | - | - | - | - | - | - | - | - |
+| **Nevada** | ✓ | - | - | - | - | - | - | - | - | - |
+| **Utah** | ✓ | - | - | - | - | - | - | - | - | - |
+| **Guam** | - | - | - | - | 1 | - | - | - | - | - |
+| **Iowa** | - | - | - | ✓ | - | - | - | - | - | - |
+| **Kansas** | - | - | - | ✓ | - | - | - | - | 1 | - |
+| **North Dakota** | - | - | - | - | - | - | - | 1 | - |
+| **New Hampshire** | - | - | ✓ | - | - | - | - | - | - | - |
+| **Wyoming** | - | ✓ | - | - | - | - | - | - | - | - |
+
+
+
+---
+
 > [!Note]
 > According to ICE's published list, other state-level agreements (i.e. records with "State" selected for the participating agency's 'TYPE', or level of government) include the '**Dalworthington Gardens Department of Public Safety**' in Texas. For the purposes of this report, this agreement was manually corrected to 'Municipality' to more accurately reflect the agency's local jurisdiction.
 >
