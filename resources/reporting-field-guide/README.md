@@ -18,7 +18,7 @@ This includes:
 
 * how to send **federal FOIA** requests to ICE, and what you can realistically expect in response (see ‘[Federal FOIA](/resources/reporting-field-guide/Federal-FOIA.md)’);
 
-* what to include for **county and municipal records requests** (see ‘[State + Local Records]()’) and the documents that have been produced from similar requests (see ‘[Resources + References]()’).
+* what to include for **county and municipal records requests** (see ‘[State + Local Records](/resources/reporting-field-guide/State-Local-Records.md)’) and the documents that have been produced from similar requests (see ‘[Resources + References]()’).
 
 It does ***not*** include fill-in-the-blank template letters, primarily because of the wide variation in format, length + content requirements, etc. across government agencies. Instead, I’ve focused this guide on what to ask for, where to look, and how to frame your requests.
 
