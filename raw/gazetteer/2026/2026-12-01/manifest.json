@@ -1,0 +1,96 @@
+{
+  "source": "gazetteer",
+  "vintage": "2026",
+  "folder": "raw/gazetteer/2026/2026-12-01",
+  "written_at": "2026-12-01T19:57:08+00:00",
+  "files": [
+    {
+      "name": "2026_Gaz_state_national.zip",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_state_national.zip",
+      "sha256": "54352ca34f869b4deca03a65da72cccb8e9f0c2702340061949b63c76c63f852",
+      "bytes": 2865,
+      "last_modified": "Tue, 08 Sep 2026 21:00:12 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:07+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "2026_Gaz_counties_national.zip",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_counties_national.zip",
+      "sha256": "6a99ca00efbc0be5112e225d4102704c51d5ce3b16e3afd6e4159460595fd12a",
+      "bytes": 139190,
+      "last_modified": "Tue, 08 Sep 2026 21:00:12 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:07+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "2026_Gaz_place_national.zip",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_place_national.zip",
+      "sha256": "af678e2d990827c89ee39b98c82de6e90b693c7361ff0e559ae3076670dd2863",
+      "bytes": 1214650,
+      "last_modified": "Tue, 08 Sep 2026 21:00:12 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:07+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "2026_Gaz_cousubs_national.zip",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip",
+      "sha256": "9d528b39b70a27075c863b1572f27eadaf24484d5435fac17fc3b4cdd36434c2",
+      "bytes": 1476658,
+      "last_modified": "Tue, 08 Sep 2026 21:00:12 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:07+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "2026_Gaz_unsd_national.zip",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_unsd_national.zip",
+      "sha256": "7b09ce31aa58ba882da4e05283386f242da2a39a40cc078ea530101855debd4b",
+      "bytes": 445964,
+      "last_modified": "Tue, 08 Sep 2026 21:00:12 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:07+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "2026_Gaz_elsd_national.zip",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_elsd_national.zip",
+      "sha256": "04f9d99cd81acbc64a038301b836cc0d0dd7e5223008bec14c9ef899a538e232",
+      "bytes": 82654,
+      "last_modified": "Tue, 08 Sep 2026 21:00:12 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:08+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "2026_Gaz_scsd_national.zip",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_scsd_national.zip",
+      "sha256": "ab7661ce389993b2172b9f3ad33a6690c7cb59c46d1c895464f1565bfe82b3c8",
+      "bytes": 21546,
+      "last_modified": "Tue, 08 Sep 2026 21:00:12 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:08+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "2026_Gaz_120CDs_national.zip",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_120CDs_national.zip",
+      "sha256": "9ea04bda11687dc6fa4d87846d04e39a4aaab8ce14b935bb6ec26245ed0f6c4b",
+      "bytes": 16126,
+      "last_modified": "Mon, 09 Nov 2026 16:30:10 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:08+00:00",
+      "status": "ok",
+      "error": ""
+    }
+  ]
+}

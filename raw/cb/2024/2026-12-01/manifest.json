@@ -1,0 +1,96 @@
+{
+  "source": "cb",
+  "vintage": "2024",
+  "folder": "raw/cb/2024/2026-12-01",
+  "written_at": "2026-12-01T19:57:11+00:00",
+  "files": [
+    {
+      "name": "cb_2024_us_state_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_500k.zip",
+      "sha256": "3e81cbb6cf5f60d9b01ef3e730afa14d61ce5f784252a0b33a696135e71447bc",
+      "bytes": 3242450,
+      "last_modified": "Thu, 10 Apr 2025 16:25:58 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:08+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "cb_2024_us_county_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip",
+      "sha256": "da4051717caec55c75e3748c3608c2a3dbde8d1ff401bbaf4f952e3c3fb63ef1",
+      "bytes": 11626066,
+      "last_modified": "Thu, 10 Apr 2025 16:26:02 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:08+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "cb_2024_us_place_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_place_500k.zip",
+      "sha256": "2be68094759b710979f41afd1996cf0132eec78350dfef45566a65478a6944b3",
+      "bytes": 22957701,
+      "last_modified": "Thu, 10 Apr 2025 16:25:56 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:08+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "cb_2024_us_cousub_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cousub_500k.zip",
+      "sha256": "0fb9333e65c785f9af3fd7ca5d658d914deebcc5ba9a6596a806a5b071bd181f",
+      "bytes": 40370337,
+      "last_modified": "Thu, 10 Apr 2025 16:26:03 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:09+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "cb_2024_us_unsd_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_unsd_500k.zip",
+      "sha256": "b17771a02b8f84a5e53705cd32b9917596946b59510b1daaee61d75ecb3e0785",
+      "bytes": 24523681,
+      "last_modified": "Thu, 10 Apr 2025 16:25:56 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:09+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "cb_2024_us_elsd_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_elsd_500k.zip",
+      "sha256": "809ce368525846ed0c95983c39c9a72091e04cbcee6721e338243735579b9619",
+      "bytes": 2109197,
+      "last_modified": "Thu, 10 Apr 2025 16:26:03 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:10+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "cb_2024_us_scsd_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_scsd_500k.zip",
+      "sha256": "75ed9249ff905a1191535ca4db580851add1a357bcfe4343cf702fb3834c549a",
+      "bytes": 1028156,
+      "last_modified": "Thu, 10 Apr 2025 16:26:03 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:11+00:00",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "name": "cb_2024_us_concity_500k.zip",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_concity_500k.zip",
+      "sha256": "e46bc34edbf40e8daf76e4488f80e3fb5079e800df2631d7b703d1dd2de7a7ff",
+      "bytes": 39973,
+      "last_modified": "Thu, 10 Apr 2025 16:26:03 GMT",
+      "etag": "",
+      "fetched_at": "2026-12-01T19:57:11+00:00",
+      "status": "ok",
+      "error": ""
+    }
+  ]
+}
