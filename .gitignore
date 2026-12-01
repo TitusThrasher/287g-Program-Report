@@ -1,0 +1,11 @@
+build/
+__pycache__/
+.pytest_cache/
+# Large raw pulls live on GitHub releases; only their manifests are committed.
+raw/cb/**
+!raw/cb/**/
+!raw/cb/**/manifest.json
+raw/blocks/**
+!raw/blocks/**/
+!raw/blocks/**/manifest.json
+*.part
