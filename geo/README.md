@@ -1,6 +1,6 @@
 # Geography layer
 
-This folder holds the files that tie each 287(g) agreement to the places it covers. They replace the single `COUNTY` text column as the source for maps, rollups and covered population. The full plan is in the migration plan doc; this README covers what's in the folder and the rules for editing it.
+This folder holds the files that _will_ tie each 287(g) agreement to the places it covers in v3.0, replacing the 'Location' and `COUNTY` text columns as the source for maps, rollups and covered population. This README covers what's in the folder and the rules for editing it.
 
 ## Files
 
