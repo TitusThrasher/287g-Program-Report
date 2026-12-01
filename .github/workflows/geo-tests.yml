@@ -1,0 +1,23 @@
+name: geo tests
+on:
+  push:
+    paths: ["pipeline/**", "geo/**", "tests/**", "requirements.txt", ".github/workflows/geo-tests.yml"]
+  pull_request:
+    paths: ["pipeline/**", "geo/**", "tests/**", "requirements.txt", ".github/workflows/geo-tests.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests/ -q
+      - name: Classify the newest snapshot and report gates
+        run: |
+          latest=$(python -c "import glob,re,datetime as d; f=glob.glob('data/active-agreements/*.csv'); print(max(f, key=lambda p: d.datetime.strptime(re.search(r'([A-Z][a-z]{2}-\\d{2}-\\d{4})', p).group(1), '%b-%d-%Y')))")
+          echo "snapshot: $latest"
+          python -m pipeline.link_geo --agreements "$latest" --out build/geo | tee -a "$GITHUB_STEP_SUMMARY"
