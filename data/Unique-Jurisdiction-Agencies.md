@@ -57,14 +57,14 @@ As of November 27, 2026, there are **18** university and college campus-based la
 
 ### ✈️ Airports
 
-As of November 27, 2026, there are 3 airport police departments in **Florida** with active **Task Force Model** agreements.
+As of November 27, 2026, there are **4** airport police departments in **Florida** with active **Task Force Model** agreements.
 
 | Agency/Airport | Location | Signed |
 | :--- | :--- | :---: |
 | Melbourne International Airport Police Department | [Melbourne, FL 32901](https://www.mlbair.com/) | 4/25/2025 |
 | Sanford Airport Police Department | [Sanford, FL 32773](https://flysfb.com/) | 5/13/2025 |
 | Sarasota Manatee Airport Authority Police Department | [Sarasota, FL 34243](https://flysrq.com/) | 6/11/2025 |
-
+| Lee County Port Authority Police | [Fort Myers, FL 33913](https://www.lcpapolice.com/) | 7/2/2025 |
 
 ---
 
@@ -72,7 +72,7 @@ As of November 27, 2026, there are 3 airport police departments in **Florida** w
 
 As of November 27, 2026, there are approximately **100** state-level law enforcement agencies with active 287(g) agreements. This includes:
 
-### 🔗 State Prison and Probation Systems
+### 🔗 State Prisons and Probation Systems
 
 The prison systems in **22** states + **1** territory.
 
@@ -101,6 +101,14 @@ The prison systems in **22** states + **1** territory.
 | **Montana** Department of Corrections | WSO | 8/25/2026 |
 | **Idaho** Department of Correction | WSO | 8/28/2026 |
 | **North Carolina** Department of Adult Correction | WSO | 9/29/2026 |
+
+---
+
+#### Probation Offices
+
+| Agency Name | Program Model | Signed |
+| :--- | :---: | :---: |
+| **Georgia** Northern Judicial Circuit Probation Office | TFM | 8/2/2026 |
 
 ---
 
