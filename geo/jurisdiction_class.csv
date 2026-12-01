@@ -1,0 +1,36 @@
+state,agency,jurisdiction_class,member_counties,custom_id,evidence,added,note
+FLORIDA,Florida State University Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,University of South Florida Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,District Board of Trustees of Pensacola State College,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88); ICE TYPE is State"
+FLORIDA,Florida State College at Jacksonville Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Florida Atlantic Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Santa Fe College Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,University of Central Florida Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,University of North Florida Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Florida International University Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Florida Gulf Coast University Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Northwest Florida State College Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Florida Polytechnic University Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Florida Southwestern State College Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,New College of Florida Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Tallahassee State College Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Florida A&M University Board of Trustees,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,University of Florida Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,University of West Florida Police Department,campus,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,"custom_id needs IPEDS UNITID; polygon = controlled parcels + 1,000 ft (Fla. Stat. 1012.97/1012.88)"
+FLORIDA,Melbourne International Airport Police Department,airport,,airport:MLB,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,polygon = airport authority parcels
+FLORIDA,Sanford Airport Police Department,airport,,airport:SFB,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,polygon = airport authority parcels
+FLORIDA,Sarasota Manatee Airport Authority Police Department,airport,,airport:SRQ,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,polygon = airport authority parcels
+FLORIDA,Office of the State Attorney Sixth Judicial Circuit,judicial_district,Pasco;Pinellas,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties need a cited court source
+FLORIDA,"Office of the State Attorney, 20th Judicial Circuit",judicial_district,Charlotte;Collier;Glades;Hendry;Lee,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties need a cited court source
+ARKANSAS,16th Judicial Distric Drug Task Force,judicial_district,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties to confirm from state court directory; ICE spelling 'Distric' kept to match
+ARKANSAS,6th Judicial District Prosecuting Attorney's Office,judicial_district,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties to confirm from state court directory
+ARKANSAS,8th Judicial District South,judicial_district,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties to confirm from state court directory
+ARKANSAS,9th West Judicial District,judicial_district,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties to confirm from state court directory
+TENNESSEE,23rd Judicial District Attorney's Office,judicial_district,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties to confirm from state court directory
+TENNESSEE,25th Judicial District Drug Task Force,judicial_district,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties to confirm from state court directory
+TEXAS,32nd Judicial District Attorney's Office,judicial_district,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,member counties to confirm from state court directory
+GEORGIA,Northern Judicial Circuit Probation Office,judicial_district,,,ICE list Nov-18-2026 (not in Unique-Jurisdiction-Agencies.md),2026-12-01,ICE TYPE is State; member counties to confirm
+OKLAHOMA,Office of The District Attorney - Eighth District,judicial_district,,,ICE list Nov-18-2026 (not in Unique-Jurisdiction-Agencies.md),2026-12-01,ICE TYPE is County; member counties to confirm
+TEXAS,Johnson County District Attorney's Office,county,Johnson,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,ICE TYPE is State
+TEXAS,Dalworthington Gardens Department of Public Safety,municipal,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,ICE TYPE is State; corrected per report note
+FLORIDA,Lee County Port Authority Police,airport,,,ICE list Nov-18-2026 (not in Unique-Jurisdiction-Agencies.md),2026-12-01,"ICE TYPE is County; the authority runs more than one airport, confirm FAA IDs before adding custom_id"

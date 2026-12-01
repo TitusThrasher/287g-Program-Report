@@ -1,0 +1,286 @@
+"""Tests for the geography layer. Run: python -m pytest tests/ -q"""
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from pipeline.geo import gates as G
+from pipeline.geo.classify import classify, load_seed, unmatched_seed_rows
+from pipeline.geo.coverage import covered_population, eligible_links
+from pipeline.geo.keys import normalize_name, with_keys
+from pipeline.geo.match import match_county, read_gazetteer
+from pipeline.link_geo import propose
+
+ROOT = Path(__file__).resolve().parents[1]
+FIX = ROOT / "tests/fixtures"
+SEED = ROOT / "geo/jurisdiction_class.csv"
+SNAPSHOT = ROOT / "data/active-agreements/Nov-18-2026-Active.csv"
+
+
+def agreements(rows):
+    cols = ["STATE", "LAW ENFORCEMENT AGENCY", "TYPE", "SUPPORT TYPE", "SIGNED"]
+    return with_keys(pd.DataFrame(rows, columns=cols))
+
+
+def link(uid, geoid, level, role="primary", precision="exact", method="auto_name", evidence=""):
+    return dict(uid=uid, geoid=geoid, geo_level=level, role=role, geo_precision=precision,
+                method=method, evidence=evidence, vintage="2024", added="2026-12-01")
+
+
+# --- keys --------------------------------------------------------------------
+
+def test_normalize_name_folds_punctuation_and_ampersand():
+    assert normalize_name("Florida A&M University Board of Trustees") == "florida a and m university board of trustees"
+    assert normalize_name("Sheriff’s Office") == normalize_name("Sheriff's Office") == "sheriffs office"
+
+
+def test_same_named_agencies_get_different_provisional_keys():
+    a = agreements([
+        ["LOUISIANA", "Ward 5 Marshal's Office", "Municipality", "Task Force Model", "9/30/2026"],
+        ["LOUISIANA", "Ward 5 Marshal's Office", "Municipality", "Task Force Model", "12/15/2025"],
+    ])
+    assert a["uid"].nunique() == 2
+    assert a["agency_key"].nunique() == 1  # same name: the agency key can't tell them apart
+
+
+def test_sheet_uid_wins_when_present():
+    df = pd.DataFrame([["TEXAS", "Tarrant County Sheriff's Office", "County", "Jail Enforcement Model", "1/1/2025", "abc-123"]],
+                      columns=["STATE", "LAW ENFORCEMENT AGENCY", "TYPE", "SUPPORT TYPE", "SIGNED", "UID"])
+    out = with_keys(df)
+    assert out.loc[0, "uid"] == "abc-123" and out.loc[0, "uid_kind"] == "sheet"
+
+
+# --- classify ----------------------------------------------------------------
+
+def test_rules_without_seed():
+    seed = load_seed(SEED).iloc[0:0]
+    a = classify(agreements([
+        ["GUAM", "Office Of The Attorney General", "State", "Task Force Model", "9/22/2025"],
+        ["IDAHO", "Idaho Department of Correction", "State", "Warrant Service Officer", "8/28/2026"],
+        ["WYOMING", "Wyoming State Highway Patrol", "State", "Task Force Model", "7/24/2025"],
+        ["OKLAHOMA", "Caney Valley Public Schools Police Department", "Municipality", "Task Force Model", "3/1/2026"],
+        ["TEXAS", "Tarrant County Sheriff's Office", "County", "Jail Enforcement Model", "1/1/2025"],
+        ["LOUISIANA", "Oil City Police Department", "Municipality", "Task Force Model", "11/13/2026"],
+    ]), seed)
+    assert a["jurisdiction_class"].tolist() == [
+        "territory", "state_corrections", "statewide", "school_district", "county", "municipal"]
+
+
+@pytest.mark.parametrize("name,ice_type,want", [
+    ("Parker County Constable Precinct 1", "County", "sub_county"),
+    ("Harris County Constable Precinct 4", "Municipality", "sub_county"),
+    ("Ward 5 Marshal's Office", "Municipality", "sub_county"),
+    ("Jones Creek Marshal's Office", "Municipality", "municipal"),       # town marshal
+    ("Marshall County Sheriff's Office", "County", "county"),           # not a marshal
+])
+def test_sub_county_rule(name, ice_type, want):
+    a = classify(agreements([["TEXAS", name, ice_type, "Task Force Model", "1/1/2026"]]), load_seed(SEED).iloc[0:0])
+    assert a.loc[0, "jurisdiction_class"] == want
+
+
+def test_seed_overrides_ice_type():
+    a = classify(agreements([
+        ["FLORIDA", "District Board of Trustees of Pensacola State College", "State", "Task Force Model", "9/9/2025"],
+        ["OKLAHOMA", "Office of The District Attorney - Eighth District", "County", "Task Force Model", "1/1/2026"],
+        ["TEXAS", "Johnson County District Attorney's Office", "State", "Task Force Model", "3/8/2026"],
+    ]), load_seed(SEED))
+    assert a["jurisdiction_class"].tolist() == ["campus", "judicial_district", "county"]
+    assert (a["class_source"] == "seed").all()
+
+
+def test_seed_is_append_only_last_row_wins(tmp_path):
+    seed = pd.read_csv(SEED, dtype=str, keep_default_na=False)
+    later = seed[seed["agency"] == "Sanford Airport Police Department"].assign(
+        jurisdiction_class="municipal", added="2027-01-01")
+    p = tmp_path / "seed.csv"
+    pd.concat([seed, later]).to_csv(p, index=False)
+    s = load_seed(p)
+    assert s.loc[s["agency"] == "Sanford Airport Police Department", "jurisdiction_class"].item() == "municipal"
+
+
+@pytest.mark.skipif(not SNAPSHOT.exists(), reason="snapshot not in checkout")
+def test_seed_matches_nov18_snapshot_and_state_rows_reconcile():
+    a = with_keys(pd.read_csv(SNAPSHOT, dtype=str))
+    seed = load_seed(SEED)
+    c = classify(a, seed)
+    assert unmatched_seed_rows(c, seed).empty
+    counts = c["jurisdiction_class"].value_counts()
+    assert counts["campus"] == 18 and counts["territory"] == 3
+    assert counts["airport"] == 4  # the list's 3 + Lee County Port Authority (ICE TYPE County)
+    # every ICE "State" row lands in exactly one class
+    st = c[c["TYPE"] == "State"]
+    assert len(st) == 100
+    assert set(st["jurisdiction_class"]) <= {"statewide", "state_corrections", "territory",
+                                             "judicial_district", "campus", "county", "municipal"}
+
+
+# --- match -------------------------------------------------------------------
+
+@pytest.mark.parametrize("fname", ["gaz_counties_2024_sample.txt", "gaz_counties_2026_sample.txt"])
+def test_read_gazetteer_sniffs_tab_and_pipe(fname):
+    g = read_gazetteer(FIX / fname)
+    assert list(g.columns)[:4] == ["USPS", "GEOID", "ANSICODE", "NAME"]
+    assert g.loc[g["NAME"] == "Pasco County", "GEOID"].item() == "12101"  # string, zero-safe
+
+
+@pytest.mark.parametrize("st,agency,want", [
+    ("FL", "Leon County Sheriff's Office", ["12073"]),
+    ("FL", "Lee County Sheriff's Office", ["12071"]),          # not Leon
+    ("FL", "St. Lucie County Sheriff's Office", ["12111"]),
+    ("LA", "Calcasieu Parish Sheriff's Office", ["22019"]),
+    ("TX", "Johnson County District Attorney's Office", ["48251"]),
+    ("TX", "Johnson", ["48251"]),                                # seeded member name
+    ("TX", "Leon County Sheriff's Office", []),                  # never crosses states
+])
+def test_match_county(st, agency, want):
+    assert match_county(st, agency, read_gazetteer(FIX / "gaz_counties_2024_sample.txt")) == want
+
+
+# --- coverage ----------------------------------------------------------------
+# Synthetic county 99001: blocks 1-4 in city 9900100 (pop 100 each), blocks 5-6
+# outside it (pop 50 each). County 2020 pop 500, ACS 2024 pop 1,000 (so x2).
+# County 99002: 2 blocks, pop 200 each; ACS 2024 pop 400.
+
+BLOCKS = pd.DataFrame({
+    "block_id": [f"99001000000{i}" for i in range(1, 7)] + ["990020000001", "990020000002"],
+    "county": ["99001"] * 6 + ["99002"] * 2,
+    "cousub": ["9900100001"] * 6 + ["9900200001"] * 2,
+    "place": ["9900100"] * 4 + [None, None, None, None],
+    "pop2020": [100, 100, 100, 100, 50, 50, 200, 200],
+})
+ACS = pd.DataFrame({"county": ["99001", "99002"], "pop_acs2024": [1000, 400]})
+
+
+def cov(links, classes):
+    out = covered_population(pd.DataFrame(links), pd.DataFrame(classes, columns=["uid", "jurisdiction_class", "model"]), BLOCKS, ACS)
+    return out.set_index("county")
+
+
+def test_sheriff_plus_city_counts_people_once():
+    c = cov([link("so", "99001", "county"), link("pd", "9900100", "place")],
+            [("so", "county", "JEM"), ("pd", "municipal", "TFM")])
+    assert c.loc["99001", "cov_pop"] == 1000                      # whole county, once
+    assert c.loc["99001", "cov_pop_JEM"] == 1000
+    assert c.loc["99001", "cov_pop_TFM"] == 800                   # city blocks only
+    assert c.loc["99001", "juris_pop_sum"] == 1800                # old method double counts
+    assert c.loc["99001", "overlap_pop"] == 800
+
+
+def test_city_alone_covers_only_its_blocks():
+    c = cov([link("pd", "9900100", "place")], [("pd", "municipal", "TFM")])
+    assert c.loc["99001", "cov_pop"] == 800 and c.loc["99002", "cov_pop"] == 0
+
+
+def test_judicial_district_serves_every_member_county():
+    c = cov([link("da", "99001", "county", role="serves"), link("da", "99002", "county", role="serves")],
+            [("da", "judicial_district", "TFM")])
+    assert c["cov_pop"].tolist() == [1000, 400]
+
+
+@pytest.mark.parametrize("cls,level,geoid", [
+    ("campus", "campus", "campus:123456"),
+    ("airport", "airport", "airport:SRQ"),
+    ("school_district", "sd_unified", "9900001"),
+    ("statewide", "state", "99"),
+    ("state_corrections", "state", "99"),
+])
+def test_overlay_and_badge_classes_never_count(cls, level, geoid):
+    precision = "state_only" if level == "state" else "exact"
+    c = cov([link("x", geoid, level, precision=precision)], [("x", cls, "TFM")])
+    assert c["cov_pop"].sum() == 0
+
+
+def test_sub_county_class_never_counts():
+    c = cov([link("con", "99001", "county", role="contained_in", precision="sub_county_unplaced")],
+            [("con", "sub_county", "TFM")])
+    assert c["cov_pop"].sum() == 0
+
+
+def test_contained_in_and_unplaced_links_never_count():
+    c = cov([link("con", "99001", "county", role="contained_in"),
+             link("unp", "99001", "county", precision="sub_county_unplaced")],
+            [("con", "municipal", "TFM"), ("unp", "municipal", "TFM")])
+    assert c["cov_pop"].sum() == 0
+
+
+def test_links_must_belong_to_classified_agreements():
+    with pytest.raises(ValueError):
+        cov([link("ghost", "99001", "county")], [("so", "county", "JEM")])
+
+
+# --- gates -------------------------------------------------------------------
+
+def test_geoid_shape_gate():
+    links = pd.DataFrame([link("a", "12101", "county"), link("b", "1210", "county"),
+                          link("c", "campus:134130", "campus"), link("d", "airport:", "airport"),
+                          link("e", "campus:1", "airport")])
+    g = G.geoid_shape(links)
+    assert not g.ok and {e["uid"] for e in g.examples} == {"b", "d", "e"}
+
+
+def test_no_cross_state_gate():
+    a = agreements([["TEXAS", "Leon County Sheriff's Office", "County", "Task Force Model", "1/1/2026"]])
+    bad = pd.DataFrame([link(a.loc[0, "uid"], "12073", "county")])
+    assert not G.no_cross_state(bad, a).ok
+
+
+def test_override_needs_evidence():
+    assert not G.override_evidence(pd.DataFrame([link("a", "12101", "county", method="override")])).ok
+    assert G.override_evidence(pd.DataFrame([link("a", "12101", "county", method="override", evidence="https://x")])).ok
+
+
+def test_overlay_rule_gate_on_eligible_links():
+    links = pd.DataFrame([link("so", "99001", "county"), link("u", "campus:1", "campus")])
+    classes = pd.DataFrame([("so", "county", "JEM"), ("u", "campus", "TFM")], columns=["uid", "jurisdiction_class", "model"])
+    assert G.overlay_rule(eligible_links(links, classes)).ok
+
+
+def test_block_closure_gate():
+    assert G.block_closure(BLOCKS).ok
+    bad = pd.concat([BLOCKS, BLOCKS.iloc[[0]].assign(county="99002")])
+    assert not G.block_closure(bad).ok
+
+
+def test_cov_le_county_gate():
+    assert not G.cov_le_county(pd.DataFrame({"county": ["1"], "cov_pop": [11], "pop_acs2024": [10]})).ok
+
+
+# --- linker ------------------------------------------------------------------
+
+def test_propose_links_on_fixture():
+    a = classify(agreements([
+        ["TEXAS", "Johnson County District Attorney's Office", "State", "Task Force Model", "3/8/2026"],
+        ["FLORIDA", "Office of the State Attorney Sixth Judicial Circuit", "State", "Task Force Model", "8/28/2025"],
+        ["FLORIDA", "Sarasota Manatee Airport Authority Police Department", "Municipality", "Task Force Model", "6/11/2025"],
+        ["FLORIDA", "University of Florida Police Department", "Municipality", "Task Force Model", "4/15/2025"],
+        ["FLORIDA", "Florida Highway Patrol", "State", "Task Force Model", "2/7/2025"],
+        ["FLORIDA", "Leon County Sheriff's Office", "County", "Jail Enforcement Model", "1/1/2020"],
+        ["LOUISIANA", "Oil City Police Department", "Municipality", "Task Force Model", "11/13/2026"],
+        ["TEXAS", "Parker County Constable Precinct 1", "County", "Task Force Model", "1/1/2026"],
+    ]), load_seed(SEED))
+    counties = read_gazetteer(FIX / "gaz_counties_2024_sample.txt")
+    new, work = propose(a, pd.DataFrame(columns=["uid", "geoid", "role", "geo_level", "geo_precision", "method"]),
+                        counties, "2026-12-01")
+    got = {(r.geoid, r.geo_level, r.role, r.method) for r in new.itertuples()}
+    assert ("48251", "county", "primary", "seed") in got                 # Johnson County DA
+    assert {("12101", "county", "serves", "seed"), ("12103", "county", "serves", "seed")} <= got
+    assert ("airport:SRQ", "airport", "primary", "seed") in got
+    assert ("12", "state", "primary", "auto_name") in got                # highway patrol -> state badge
+    assert ("12073", "county", "primary", "auto_name") in got            # sheriff by name
+    assert ("48367", "county", "contained_in", "auto_name") in got       # constable: placed, not counted
+    assert not any(g == "48367" and r == "primary" for g, _, r, _ in got)
+    reasons = set(work["reason"])
+    assert "campus: needs custom ID" in reasons                          # UF has no UNITID yet
+    assert "municipal: matcher not built yet" in reasons
+
+
+def test_propose_skips_existing_and_overridden():
+    a = classify(agreements([["FLORIDA", "Leon County Sheriff's Office", "County", "Jail Enforcement Model", "1/1/2020"]]),
+                 load_seed(SEED))
+    counties = read_gazetteer(FIX / "gaz_counties_2024_sample.txt")
+    uid = a.loc[0, "uid"]
+    same = pd.DataFrame([link(uid, "12073", "county")])
+    assert propose(a, same, counties, "2026-12-02")[0].empty
+    over = pd.DataFrame([link(uid, "12073", "county", method="override", evidence="https://x")])
+    new, work = propose(a, over, counties, "2026-12-02")
+    assert new.empty and work.empty
