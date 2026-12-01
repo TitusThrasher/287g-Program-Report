@@ -1,0 +1,74 @@
+name: pull geography (manual)
+# Runs the network pulls. Small raw files (Gazetteer, ACS JSON) and every manifest.json are committed. 
+# Large ones (geo boundary shapefiles, block files) are attached to a dated release; their sha256 sums stay in the committed manifests.
+
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "space-separated: gazetteer cb acs grf pl2020"
+        default: "gazetteer cb acs grf"
+      states:
+        description: "state FIPS for per-state pulls (blank = all)"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: pull-geo
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+      PARTS: ${{ inputs.parts }}
+      STATES: ${{ inputs.states }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Pull
+        run: |
+          set +e
+          status=0
+          st=""; [ -n "$STATES" ] && st="--states $STATES"
+          for part in $PARTS; do
+            case "$part" in
+              gazetteer) python -m pipeline.pull_gazetteer || status=1 ;;
+              cb)        python -m pipeline.pull_cb || status=1 ;;
+              acs)       python -m pipeline.pull_acs $st || status=1 ;;
+              grf)       python -m pipeline.pull_blocks --part grf $st || status=1 ;;
+              pl2020)    python -m pipeline.pull_blocks --part pl2020 $st || status=1 ;;
+              *) echo "unknown part $part"; status=1 ;;
+            esac
+          done
+          echo "PULL_STATUS=$status" >> "$GITHUB_ENV"
+      - name: Attach large raw files to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="raw-$(date -u +%Y-%m-%d)-${{ github.run_number }}"
+          files=()
+          for dir in raw/cb raw/blocks; do
+            [ -d "$dir" ] || continue
+            name="$(echo "$dir" | tr / -).tar.gz"
+            tar --exclude='manifest.json' -czf "$name" "$dir"
+            files+=("$name")
+          done
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release create "$tag" "${files[@]}" --title "$tag" \
+              --notes "Raw Census pulls from run ${{ github.run_id }}. Checksums: raw/**/manifest.json at the commit made by this run."
+          fi
+      - name: Commit manifests and small raw files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add raw/gazetteer raw/acs 2>/dev/null || true
+          find raw -name manifest.json -exec git add {} + 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "raw: geography pull ${{ github.run_number }} ($PARTS)"
+          git push
+      - name: Fail if any download failed
+        run: test "$PULL_STATUS" = "0"
