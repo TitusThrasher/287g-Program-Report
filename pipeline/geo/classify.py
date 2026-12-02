@@ -11,10 +11,12 @@ Order of precedence:
   4. ICE State                          -> statewide
   5. school-district police name        -> school_district
   6. constable / precinct / ward marshal -> sub_county
-  7. regional / cooperative / metro PD  -> regional (member towns listed by hand)
-  8. "<X> County Police Department"     -> county
-  9. ICE County                         -> county
- 10. ICE Municipality                   -> municipal
+  7. "<n>th District" DA, judicial circuit -> judicial_district
+  8. regional PD, cooperative, metro PD, police authority, regional/district jail,
+     jail authority, drug task force       -> regional (members listed by hand)
+  9. "<X> County Police Department"     -> county
+ 10. ICE County                         -> county
+ 11. ICE Municipality                   -> municipal
 Town and city marshals (Texas, Indiana) stay municipal: they cover the town.
 Township detection needs the county-subdivision Gazetteer and happens in the
 linker, not here.
@@ -34,13 +36,20 @@ CORRECTIONS = re.compile(
     re.I,
 )
 SCHOOL_PD = re.compile(r"public schools|school district|\bisd\b|independent school", re.I)
-REGIONAL = re.compile(r"\bregional police|police cooperative|metropolitan police", re.I)
+REGIONAL = re.compile(
+    r"\bregional police|police cooperative|metropolitan police|police authority|"
+    r"regional jail|district jail|jail authority|drug task force", re.I)
+JUDICIAL = re.compile(
+    r"district attorney\W+\d+(st|nd|rd|th) district|\bjudicial (district|circuit)\b|"
+    r"\b\d+(st|nd|rd|th) (judicial )?(district|circuit) (attorney|prosecut)", re.I)
 COUNTY_POLICE = re.compile(r"\bcounty police department\b", re.I)
 SUB_COUNTY = re.compile(r"\bconstables?\b|\bprecinct\b|\bward \d+ marshal|justice of the peace", re.I)
 
 
 def load_seed(path) -> pd.DataFrame:
     seed = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if "member_places" not in seed.columns:  # added Dec 2, 2026; older files lack it
+        seed["member_places"] = ""
     missing = set(JURISDICTION_CLASS_COLUMNS) - set(seed.columns)
     if missing:
         raise ValueError(f"{path}: missing columns {sorted(missing)}")
@@ -66,6 +75,8 @@ def _rule(row) -> tuple[str, str]:
         return "school_district", "rule:school_name"
     if SUB_COUNTY.search(name):
         return "sub_county", "rule:sub_county_name"
+    if JUDICIAL.search(name):
+        return "judicial_district", "rule:judicial_name"
     if REGIONAL.search(name):
         return "regional", "rule:regional_name"
     if COUNTY_POLICE.search(name):
@@ -79,7 +90,7 @@ def classify(agreements: pd.DataFrame, seed: pd.DataFrame) -> pd.DataFrame:
     """agreements must already carry `agency_key` (see keys.with_keys)."""
     out = agreements.copy()
     by_key = seed.set_index("agency_key")
-    classes, sources, members, custom = [], [], [], []
+    classes, sources, members, places, custom = [], [], [], [], []
     for _, row in out.iterrows():
         k = row["agency_key"]
         if k in by_key.index:
@@ -87,16 +98,19 @@ def classify(agreements: pd.DataFrame, seed: pd.DataFrame) -> pd.DataFrame:
             classes.append(s["jurisdiction_class"])
             sources.append("seed")
             members.append(s["member_counties"])
+            places.append(s["member_places"])
             custom.append(s["custom_id"])
         else:
             c, src = _rule(row)
             classes.append(c)
             sources.append(src)
             members.append("")
+            places.append("")
             custom.append("")
     out["jurisdiction_class"] = classes
     out["class_source"] = sources
     out["member_counties"] = members
+    out["member_places"] = places
     out["custom_id"] = custom
     return out
 

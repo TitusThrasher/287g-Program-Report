@@ -1,0 +1,37 @@
+uid,reason,candidates,STATE,LAW ENFORCEMENT AGENCY,SUPPORT TYPE,jurisdiction_class
+8273142b,municipal: place/cousub -> 6 matches,4201300852;4201900860;4202100868;4211100876;4212100884;4212900892,PENNSYLVANIA,Allegheny Township Police Department,Task Force Model,municipal
+046380bd,sub-county: parent county -> 0 matches,,LOUISIANA,Ward 4 Marshal's Office,Task Force Model,sub_county
+1e832f81,sub-county: parent county -> 0 matches,,LOUISIANA,Ward 6 Marshal's Office,Task Force Model,sub_county
+cd9d66c7,municipal: place/cousub -> 0 matches,,UTAH,Gunnison Valley Police Department,Task Force Model,municipal
+e3a63923,municipal: place/cousub -> 0 matches,,UTAH,North Valley Police Department,Task Force Model,municipal
+6ebd0d19,municipal: place/cousub -> 0 matches,,TEXAS,Port Mansfield Police Department,Task Force Model,municipal
+6328d91e,campus: needs custom ID,,FLORIDA,Florida State University Police Department,Task Force Model,campus
+f8aa58b6,campus: needs custom ID,,FLORIDA,University of South Florida Police Department,Task Force Model,campus
+52d86935,sub-county: parent county -> 0 matches,,LOUISIANA,Ward 5 Marshal's Office,Task Force Model,sub_county
+1a87a692,sub-county: parent county -> 0 matches,,TENNESSEE,Tennessee State Constable 4th District,Task Force Model,sub_county
+c5caa4f0,campus: needs custom ID,,FLORIDA,District Board of Trustees of Pensacola State College,Task Force Model,campus
+105ada56,sub-county: parent county -> 0 matches,,PENNSYLVANIA,"Southampton Twp. Cumberland City, Constables Office",Task Force Model,sub_county
+59a7dce5,sub-county: parent county -> 0 matches,,PENNSYLVANIA,Troy Township PA State Constable,Task Force Model,sub_county
+874996ac,sub-county: parent county -> 0 matches,,PENNSYLVANIA,East Pennsylvania Township Constable Office,Task Force Model,sub_county
+440e1b83,campus: needs custom ID,,FLORIDA,Florida State College at Jacksonville Police Department,Task Force Model,campus
+abf96511,sub-county: parent county -> 0 matches,,PENNSYLVANIA,Pennsylvania State Constable's Office So Middleton Twp,Task Force Model,sub_county
+63f17db9,campus: needs custom ID,,FLORIDA,Florida Atlantic Police Department,Task Force Model,campus
+04c6c0a6,campus: needs custom ID,,FLORIDA,Santa Fe College Police Department,Task Force Model,campus
+60ad63af,campus: needs custom ID,,FLORIDA,University of Central Florida Police Department,Task Force Model,campus
+e7878bb3,sub-county: parent county -> 0 matches,,PENNSYLVANIA,Greene Township Constable's Office,Task Force Model,sub_county
+760b1962,sub-county: parent county -> 0 matches,,PENNSYLVANIA,Office of Constable Monroeville 6th Ward,Task Force Model,sub_county
+c5bbdb2b,campus: needs custom ID,,FLORIDA,University of North Florida Police Department,Task Force Model,campus
+c1d3f032,airport: needs custom ID,,FLORIDA,Lee County Port Authority Police,Task Force Model,airport
+b83b2a01,campus: needs custom ID,,FLORIDA,Florida International University Police Department,Task Force Model,campus
+baeff3e3,campus: needs custom ID,,FLORIDA,Florida Gulf Coast University Police Department,Task Force Model,campus
+5e02cfbe,campus: needs custom ID,,FLORIDA,Northwest Florida State College Police Department,Task Force Model,campus
+9b74781a,sub-county: parent county -> 0 matches,,PENNSYLVANIA,Derry Township Constable's Office,Task Force Model,sub_county
+748f79f1,campus: needs custom ID,,FLORIDA,Florida Polytechnic University Police Department,Task Force Model,campus
+2c4041dd,campus: needs custom ID,,FLORIDA,Florida Southwestern State College Police Department,Task Force Model,campus
+a75043f1,campus: needs custom ID,,FLORIDA,New College of Florida Police Department,Task Force Model,campus
+03d8dcb9,campus: needs custom ID,,FLORIDA,Tallahassee State College Police Department,Task Force Model,campus
+632f10b8,campus: needs custom ID,,FLORIDA,Florida A&M University Board of Trustees,Task Force Model,campus
+8cbef3fb,campus: needs custom ID,,FLORIDA,University of Florida Police Department,Task Force Model,campus
+15b54d78,campus: needs custom ID,,FLORIDA,University of West Florida Police Department,Task Force Model,campus
+fd82531e,municipal: place/cousub -> 0 matches,,FLORIDA,Sunny Isles Police Department,Task Force Model,municipal
+e63c2a70,county name -> 0 matches,,MONTANA,Cass County Sheriff's Office,Task Force Model,county

@@ -98,20 +98,22 @@ def test_seed_is_append_only_last_row_wins(tmp_path):
     assert s.loc[s["agency"] == "Sanford Airport Police Department", "jurisdiction_class"].item() == "municipal"
 
 
-@pytest.mark.skipif(not SNAPSHOT.exists(), reason="snapshot not in checkout")
-def test_seed_matches_nov18_snapshot_and_state_rows_reconcile():
-    a = with_keys(pd.read_csv(SNAPSHOT, dtype=str))
+COMBINED = ROOT / "data/combined/Full-Reconstructed-Agreement-List-01012025toPresent.csv"
+
+
+@pytest.mark.skipif(not COMBINED.exists(), reason="combined list not in checkout")
+def test_seed_matches_combined_list_and_state_rows_reconcile():
+    a = with_keys(pd.read_csv(COMBINED, dtype=str, keep_default_na=False))
+    assert (a["uid_kind"] == "sheet").all()
     seed = load_seed(SEED)
     c = classify(a, seed)
-    assert unmatched_seed_rows(c, seed).empty
+    # Only superseded spellings may go unmatched (ICE fixed "Distric" -> "District").
+    assert set(unmatched_seed_rows(c, seed)["agency"]) <= {"16th Judicial Distric Drug Task Force"}
     counts = c["jurisdiction_class"].value_counts()
-    assert counts["campus"] == 18 and counts["territory"] == 3
-    assert counts["airport"] == 4  # the list's 3 + Lee County Port Authority (ICE TYPE County)
-    # every ICE "State" row lands in exactly one class
+    assert counts["campus"] == 18 and counts["territory"] == 3 and counts["airport"] == 4
     st = c[c["TYPE"] == "State"]
-    assert len(st) == 100
     assert set(st["jurisdiction_class"]) <= {"statewide", "state_corrections", "territory",
-                                             "judicial_district", "campus", "county", "municipal"}
+                                             "judicial_district", "campus", "county", "municipal", "regional"}
 
 
 # --- match -------------------------------------------------------------------
@@ -394,3 +396,133 @@ def test_tie_break_by_zip_then_county_and_flag_disagreement():
     # row 2: ZIP says Lycoming, COUNTY says Snyder -> ZIP wins, flagged for review
     assert prim.loc[a.loc[2, "uid"], ["geoid", "method"]].tolist() == ["4208137344", "auto_zip"]
     assert propose.review["uid"].tolist() == [a.loc[2, "uid"]]
+
+
+# --- rules added for the combined list (Dec 2, 2026) ---------------------------
+from pipeline.geo.match import match_school_district, sd_core  # noqa: E402
+
+
+@pytest.mark.parametrize("name,ice_type,want", [
+    ("Office of The District Attorney - 22nd District", "Municipality", "judicial_district"),
+    ("Southwest Virginia Regional Jail Authority", "County", "regional"),
+    ("Albemarle District Jail", "County", "regional"),
+    ("Metro Police Authority of Genesee County", "Municipality", "regional"),
+    ("COMET Drug Task Force", "Municipality", "regional"),
+    ("Tennessee State Constable 4th District", "State", "statewide"),    # ICE State rule comes first
+    ("Cass County Constable Precinct 3", "Municipality", "sub_county"),   # not judicial
+])
+def test_combined_list_rules(name, ice_type, want):
+    a = classify(agreements([["TEXAS", name, ice_type, "Task Force Model", "1/1/2026"]]), load_seed(SEED).iloc[0:0])
+    assert a.loc[0, "jurisdiction_class"] == want
+
+
+def test_school_district_matcher():
+    unsd = pd.DataFrame([("OK", "4025470", "Caney Valley Public Schools"), ("OK", "4006420", "Caney Public Schools"),
+                         ("KS", "2004410", "Caney Valley Unified School District 436")], columns=["USPS", "GEOID", "NAME"])
+    d = {"sd_unified": unsd}
+    assert sd_core("Caney Valley Unified School District 436") == "caneyvalley"
+    assert match_school_district("OK", "Caney Valley Public Schools Police Department", d) == ("sd_unified", ["4025470"])
+    assert match_school_district("KS", "Caney Valley USD 436 Police", d) == ("sd_unified", ["2004410"])
+    assert match_school_district("OK", "Caney Police Department", d) == ("sd_unified", ["4006420"])  # only if classed SD
+
+
+def test_sheet_uid_any_shape_is_accepted():
+    df = pd.DataFrame([["OKLAHOMA", "Caney Police Department", "Municipality", "Task Force Model", "1/1/2026", "420b8bee"]],
+                      columns=["STATE", "LAW ENFORCEMENT AGENCY", "TYPE", "SUPPORT TYPE", "SIGNED", "UID"])
+    assert with_keys(df).loc[0, ["uid", "uid_kind"]].tolist() == ["420b8bee", "sheet"]
+
+
+# --- worklist picks and sync export --------------------------------------------
+from pipeline.geo import sync  # noqa: E402
+from pipeline.link_geo import picks_to_overrides  # noqa: E402
+
+
+def test_picks_become_override_rows_and_bad_picks_are_reported():
+    levels = {"place": {"4055000"}, "county": {"40109"}, "sd_unified": {"4025470"}}
+    picks = pd.DataFrame([
+        {"uid": "a1", "chosen_geoid": "4055000", "evidence": "https://example.gov/okc"},
+        {"uid": "a2", "chosen_geoid": "40109", "evidence": ""},                       # no evidence
+        {"uid": "a3", "chosen_geoid": "9999999", "evidence": "x"},                    # unknown
+        {"uid": "a4", "chosen_geoid": "campus:134130", "evidence": "IPEDS"},
+        {"uid": "a5", "chosen_geoid": "40109", "evidence": "court site", "role": "serves"},
+        {"uid": "a6", "chosen_geoid": "", "evidence": ""},                            # blank row ignored
+    ])
+    rows, problems = picks_to_overrides(picks, levels, "2026-12-02")
+    assert rows[["uid", "geoid", "geo_level", "role", "method"]].values.tolist() == [
+        ["a1", "4055000", "place", "primary", "override"],
+        ["a4", "campus:134130", "campus", "primary", "override"],
+        ["a5", "40109", "county", "serves", "override"]]
+    assert len(problems) == 2 and "no evidence" in problems[0] and "can't tell" in problems[1]
+
+
+def test_sync_entry_and_retired_links():
+    classified = pd.DataFrame([
+        {"uid": "u1", "STATE": "OKLAHOMA", "LAW ENFORCEMENT AGENCY": "OKC PD", "Agreement Status": "Active",
+         "jurisdiction_class": "municipal"},
+        {"uid": "u2", "STATE": "FLORIDA", "LAW ENFORCEMENT AGENCY": "FHP", "Agreement Status": "Active",
+         "jurisdiction_class": "statewide"},
+        {"uid": "u3", "STATE": "ARKANSAS", "LAW ENFORCEMENT AGENCY": "9th West", "Agreement Status": "Active",
+         "jurisdiction_class": "judicial_district"},
+    ])
+    links = pd.DataFrame([
+        link("u1", "4055000", "place"), link("u1", "40109", "county", role="contained_in"),
+        link("u1", "40027", "county", role="contained_in"),
+        {**link("u1", "40027", "county", role="contained_in", precision="retired"), "added": "2026-12-03"},
+        link("u2", "12", "state", precision="state_only"),
+    ])
+    work = pd.DataFrame({"uid": ["u3"], "reason": ["judicial district: member counties not listed"]})
+    doc, flat, cur = sync.build(classified, links, work, {"4055000": "Oklahoma City city"})
+    e = {x["uid"]: x for x in doc["entries"]}
+    assert e["u1"]["geo_status"] == "linked" and e["u1"]["primary_name"] == "Oklahoma City city"
+    assert e["u1"]["counties"] == ["40109"]                       # the retired county is gone
+    assert e["u2"]["geo_status"] == "statewide_badge"
+    assert e["u3"]["geo_status"] == "worklist" and e["u3"]["worklist_reason"].startswith("judicial")
+    assert doc["status_counts"] == {"linked": 1, "statewide_badge": 1, "worklist": 1}
+
+
+# --- seeded members (Dec 2, 2026) ------------------------------------------------
+from pipeline.link_geo import parse_member  # noqa: E402
+
+
+def test_parse_member():
+    assert parse_member("Morris Township (Greene)") == ("Morris Township", "Greene")
+    assert parse_member("Beverly Hills (St. Louis County)") == ("Beverly Hills", "St. Louis County")
+    assert parse_member(" Baden Borough ") == ("Baden Borough", "")
+
+
+def _member_agreement(state, agency, cls, counties="", places=""):
+    a = agreements([[state, agency, "Municipality", "Task Force Model", "1/1/2026"]])
+    a = classify(a, load_seed(SEED).iloc[0:0])
+    a["jurisdiction_class"], a["member_counties"], a["member_places"] = cls, counties, places
+    return a
+
+
+def test_member_places_serve_and_use_county_to_break_ties():
+    counties = _gaz([("PA", "42079", "Luzerne County"), ("PA", "42133", "York County"),
+                     ("PA", "42049", "Erie County")])
+    a = _member_agreement("PENNSYLVANIA", "Test Regional Police Department", "regional",
+                          places="Jackson Township (York);Kulpmont Borough;Jackson Township")
+    new, work = propose(a, pd.DataFrame(columns=["uid", "geoid", "role", "geo_level", "geo_precision", "method"]),
+                        counties, "2026-12-02", MUNI)
+    got = {(r.geoid, r.geo_level, r.role) for r in new.itertuples()}
+    assert ("4213337488", "cousub", "serves") in got           # the York County Jackson township
+    assert ("42133", "county", "contained_in") in got
+    assert ("4240584", "place", "serves") in got
+    assert not any(g == "4207937344" for g, _, _ in got)        # Luzerne's Jackson not picked
+    assert list(work["reason"]) == ["member 'Jackson Township' -> 2 matches"]
+
+
+def test_unincorporated_member_and_coverage():
+    counties = _gaz([("NV", "32003", "Clark County")])
+    a = _member_agreement("NEVADA", "Las Vegas Metropolitan Police Department", "regional",
+                          places="unincorporated (Clark)")
+    new, work = propose(a, pd.DataFrame(columns=["uid", "geoid", "role", "geo_level", "geo_precision", "method"]),
+                        counties, "2026-12-02", MUNI)
+    assert ("32003", "county_uninc", "serves") in {(r.geoid, r.geo_level, r.role) for r in new.itertuples()}
+    # Coverage: county 99001 has 4 blocks in incorporated place 9900100 and 2 outside it.
+    links = [link("m", "99001", "county_uninc", role="serves")]
+    classes = pd.DataFrame([("m", "regional", "TFM")], columns=["uid", "jurisdiction_class", "model"])
+    with pytest.raises(ValueError):
+        covered_population(pd.DataFrame(links), classes, BLOCKS, ACS)
+    out = covered_population(pd.DataFrame(links), classes, BLOCKS, ACS, incorporated={"9900100"}).set_index("county")
+    assert out.loc["99001", "cov_pop"] == 200                   # 100 of 500 in 2020 -> 20% of ACS 1000

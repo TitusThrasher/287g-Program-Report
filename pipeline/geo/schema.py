@@ -16,11 +16,13 @@ AGENCY_GEO_COLUMNS = [
 
 GEO_LEVELS = {
     "state", "county", "place", "cousub",
+    "county_uninc",                 # a county's blocks outside every incorporated place (LVMPD)
     "sd_unified", "sd_elem", "sd_sec",
     "campus", "airport",            # non-Census, IDs carry a prefix
 }
 ROLES = {"primary", "serves", "contained_in"}
-PRECISIONS = {"exact", "partial", "sub_county_unplaced", "state_only"}
+PRECISIONS = {"exact", "partial", "sub_county_unplaced", "state_only",
+              "retired"}  # a later row that withdraws an earlier link (append-only correction)
 METHODS = {"auto_name", "auto_zip", "auto_county_hint", "auto_point", "override", "seed"}
 
 # One link is identified by these; the latest `added` row per key wins.
@@ -28,7 +30,7 @@ LINK_KEY = ["uid", "geoid", "role"]
 
 # GEOID length by Census level. Custom levels use "<level>:<id>".
 GEOID_LENGTH = {
-    "state": 2, "county": 5, "place": 7, "cousub": 10,
+    "state": 2, "county": 5, "county_uninc": 5, "place": 7, "cousub": 10,
     "sd_unified": 7, "sd_elem": 7, "sd_sec": 7,
 }
 CUSTOM_ID = re.compile(r"^(campus|airport):[A-Za-z0-9]+$")
@@ -37,8 +39,11 @@ CUSTOM_ID = re.compile(r"^(campus|airport):[A-Za-z0-9]+$")
 
 JURISDICTION_CLASS_COLUMNS = [
     "state", "agency", "jurisdiction_class", "member_counties",
-    "custom_id", "evidence", "added", "note",
+    "custom_id", "evidence", "added", "note", "member_places",
 ]
+# member_places: ";"-separated municipalities, each "Name" or "Name (County)" when
+# the name repeats in the state, e.g. "Morris Township (Greene)". The token
+# "unincorporated (Clark)" means the county outside its incorporated places.
 
 JURISDICTION_CLASSES = {
     "county", "municipal", "township", "school_district", "campus",

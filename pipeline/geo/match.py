@@ -204,3 +204,30 @@ def dash_suffix(agency: str) -> str:
 def location_zip(location: str) -> str:
     m = re.search(r"\b(\d{5})(?:-\d{4})?\s*$", str(location or ""))
     return m.group(1) if m else ""
+
+
+
+# --- school districts (overlay only) -------------------------------------------
+_SD_NOISE = re.compile(
+    r"\b(police department|police|department|pd|unified school district|independent school district|"
+    r"consolidated|public schools|school district|schools|school|unified|isd|usd|district|\d+)\b")
+
+
+def sd_core(name: str) -> str:
+    return _canon(_SD_NOISE.sub(" ", normalize_name(name)))
+
+
+def match_school_district(state_usps: str, agency: str, districts: dict[str, pd.DataFrame]) -> tuple[str, list[str]]:
+    """districts: {'sd_unified': df, 'sd_elem': df, 'sd_sec': df} (Gazetteer). Unified first."""
+    core = sd_core(agency)
+    if not core:
+        return "", []
+    for level in ("sd_unified", "sd_elem", "sd_sec"):
+        df = districts.get(level)
+        if df is None:
+            continue
+        pool = df[df["USPS"] == state_usps]
+        hits = pool.loc[pool["NAME"].map(sd_core) == core, "GEOID"].tolist()
+        if hits:
+            return level, hits
+    return "", []

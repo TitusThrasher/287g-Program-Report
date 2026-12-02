@@ -100,6 +100,17 @@ def block_closure(blocks: pd.DataFrame) -> Gate:
 
 # --- soft --------------------------------------------------------------------
 
+def single_primary(links: pd.DataFrame) -> Gate:
+    """More than one live primary link for an agreement usually means a stale
+    automatic link survived a better match: retire the old one."""
+    live = links[(links["role"] == "primary") & (links["geo_precision"] != "retired")]
+    live = live.sort_values("added", kind="stable").drop_duplicates(["uid", "geoid", "role"], keep="last")
+    live = live[live["geo_precision"] != "retired"]
+    bad = live[live["uid"].duplicated(keep=False)]
+    return _gate("single_primary", SOFT, bad, "each agreement has at most one primary link",
+                 "{n} links belong to agreements with more than one primary", ["uid", "geoid", "geo_level", "method"])
+
+
 def provisional_keys(classified: pd.DataFrame) -> Gate:
     bad = classified[classified["uid_kind"] == "provisional"]
     return _gate("provisional_keys", SOFT, bad, "all agreements carry the Sheet UID",
@@ -124,14 +135,15 @@ def repeated_agency_model(classified: pd.DataFrame) -> Gate:
                  ["STATE", "LAW ENFORCEMENT AGENCY", "SUPPORT TYPE", "SIGNED"])
 
 
-def unresolved_share(links: pd.DataFrame, classified: pd.DataFrame, limit: float = 0.02) -> Gate:
+def unresolved_share(links: pd.DataFrame, classified: pd.DataFrame, limit: float = 0.02,
+                     name: str = "unresolved_share") -> Gate:
     need = classified[~classified["jurisdiction_class"].isin(BADGE)]
     have = set(links.loc[links["role"].isin(["primary", "serves"]), "uid"])
     sub = set(classified.loc[classified["jurisdiction_class"] == "sub_county", "uid"])
     have |= set(links.loc[links["role"].eq("contained_in") & links["uid"].isin(sub), "uid"])
     bad = need[~need["uid"].isin(have)]
     share = len(bad) / max(len(need), 1)
-    g = Gate("unresolved_share", SOFT, share < limit,
+    g = Gate(name, SOFT, share < limit,
              f"{len(bad)} of {len(need)} placeable agreements unlinked ({share:.1%}; limit {limit:.0%})",
              bad[["uid", "STATE", "LAW ENFORCEMENT AGENCY"]].head(25).to_dict("records"))
     return g
