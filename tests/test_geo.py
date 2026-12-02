@@ -284,3 +284,113 @@ def test_propose_skips_existing_and_overridden():
     over = pd.DataFrame([link(uid, "12073", "county", method="override", evidence="https://x")])
     new, work = propose(a, over, counties, "2026-12-02")
     assert new.empty and work.empty
+
+
+# --- matcher fixes found on the real 2024 Gazetteer (Dec 1, 2026) -------------
+
+def _gaz(rows):
+    return pd.DataFrame(rows, columns=["USPS", "GEOID", "NAME"])
+
+
+def test_match_ignores_spaces_in_county_names():
+    g = _gaz([("OK", "40079", "Le Flore County")])
+    assert match_county("OK", "LeFlore County Sheriff's Office", g) == ["40079"]
+
+
+def test_match_independent_city_only_when_no_county_of_that_name():
+    g = _gaz([("VA", "51670", "Hopewell city"), ("VA", "51059", "Fairfax County"), ("VA", "51600", "Fairfax city")])
+    assert match_county("VA", "Hopewell County Sheriff's Office", g) == ["51670"]
+    assert match_county("VA", "Fairfax County Sheriff's Office", g) == ["51059"]
+
+
+def test_loose_match_needs_the_word_county():
+    g = _gaz([("PA", "42059", "Greene County"), ("PA", "42041", "Cumberland County"), ("FL", "12101", "Pasco County")])
+    assert match_county("PA", "Greene Township Constable's Office", g) == []
+    assert match_county("FL", "Pasco County Board of County Commissioners/ Pasco County Corrections", g) == ["12101"]
+    assert match_county("PA", "County of Cumberland Prison", g) == ["42041"]
+
+
+def test_match_drops_office_words_like_rehabilitation():
+    g = _gaz([("FL", "12086", "Miami-Dade County")])
+    assert match_county("FL", "Miami-Dade Corrections and Rehabilitation", g) == ["12086"]
+
+
+# --- municipal matcher ---------------------------------------------------------
+from pipeline.geo.match import MunicipalIndex, dash_suffix, location_zip, municipal_core  # noqa: E402
+
+PLACES = pd.DataFrame([
+    ("TX", "4874408", "Universal City city", "25", "A"), ("TX", "4879948", "Wolfe City city", "25", "A"),
+    ("TX", "4818260", "Cut and Shoot city", "25", "A"), ("TX", "4858928", "Port Mansfield CDP", "57", "S"),
+    ("MO", "2963956", "St. Ann city", "25", "A"), ("LA", "2236255", "Houma city", "25", "N"),
+    ("AL", "0168280", "Sardis City town", "43", "A"), ("KY", "2151924", "Middlesborough city", "25", "A"),
+    ("PA", "4240584", "Kulpmont borough", "21", "A"), ("MI", "2655020", "Monroe city", "25", "A"),
+], columns=["USPS", "GEOID", "NAME", "LSAD", "FUNCSTAT"])
+COUSUBS = pd.DataFrame([
+    ("PA", "4210370496", "Shohola township", "A"), ("PA", "4240584000", "Kulpmont borough", "A"),
+    ("NH", "3300761780", "Pittsburg town", "A"), ("MI", "2611555040", "Monroe charter township", "A"),
+    ("PA", "4207937344", "Jackson township", "A"), ("PA", "4213337488", "Jackson township", "A"),
+], columns=["USPS", "GEOID", "NAME", "FUNCSTAT"])
+MUNI = MunicipalIndex(PLACES, COUSUBS)
+
+
+@pytest.mark.parametrize("st,agency,want", [
+    ("TX", "Universal City Police Department", ("place", ["4874408"])),   # 'City' is part of the name
+    ("TX", "Wolfe City Police Department", ("place", ["4879948"])),
+    ("TX", 'Cut "N" Shoot Police Department', ("place", ["4818260"])),
+    ("MO", "Saint Ann Police Department ", ("place", ["2963956"])),
+    ("LA", "Houma Police Department", ("place", ["2236255"])),              # nonfunctioning, still the city
+    ("AL", "Sardis Police Department", ("place", ["0168280"])),             # "Sardis City town"
+    ("KY", "Middlesboro Police Department", ("place", ["2151924"])),
+    ("NH", "Pittsburgh Police Department", ("cousub", ["3300761780"])),     # New England town; ICE spelling
+    ("PA", "Kulpmont Borough Police Department", ("place", ["4240584"])),   # place preferred over cousub
+    ("PA", "Shohola Township Constable's Office", ("cousub", ["4210370496"])),
+    ("MI", "Monroe Police Department", ("place", ["2655020"])),             # no hint: the city
+    ("MI", "Monroe Township Police Department", ("cousub", ["2611555040"])),
+    ("TX", "Port Mansfield Police Department", ("", [])),                   # CDPs never match
+    ("PA", "Jackson Township Police Department", ("cousub", ["4207937344", "4213337488"])),  # ambiguous
+])
+def test_municipal_match(st, agency, want):
+    assert MUNI.match(st, agency) == want
+
+
+def test_municipal_helpers():
+    assert municipal_core("Mahoning TWP Police Department - Montour") == (["mahoningtwp", "mahoning"], "township")
+    assert dash_suffix("Mahoning TWP Police Department - Montour") == "Montour"
+    assert location_zip("849 Bloom Rd., Danville, PA 17821") == "17821"
+    assert location_zip("Union Township, PENNSYLVANIA") == ""
+
+
+@pytest.mark.parametrize("name,want", [
+    ("Beaver Valley Regional Police Department", "regional"),
+    ("North County Police Cooperative", "regional"),
+    ("Las Vegas Metropolitan Police Department", "regional"),
+    ("Water Valley Police Department", "municipal"),
+    ("St. Charles County Police Department", "county"),
+])
+def test_regional_and_county_police_rules(name, want):
+    a = classify(agreements([["MISSOURI", name, "Municipality", "Task Force Model", "1/1/2026"]]), load_seed(SEED).iloc[0:0])
+    assert a.loc[0, "jurisdiction_class"] == want
+
+
+def test_tie_break_by_zip_then_county_and_flag_disagreement():
+    a = classify(agreements([
+        ["PENNSYLVANIA", "Jackson Township Police Department", "Municipality", "Task Force Model", "1/1/2026"],
+        ["PENNSYLVANIA", "Jackson Township Police Department", "Municipality", "Warrant Service Officer", "1/1/2026"],
+        ["PENNSYLVANIA", "Jackson Township Police Department", "Municipality", "Jail Enforcement Model", "1/1/2026"],
+    ]).assign(COUNTY=["Lycoming County", "", "Snyder County"],
+              Location=["", "Shavertown, PA 99999", "Middleburg, PA 17842"]), load_seed(SEED))
+    counties = pd.DataFrame([("PA", "42079", "Luzerne County"), ("PA", "42081", "Lycoming County"),
+                             ("PA", "42109", "Snyder County"), ("PA", "42133", "York County")],
+                            columns=["USPS", "GEOID", "NAME"])
+    cous = COUSUBS.assign(GEOID=COUSUBS["GEOID"].replace({"4207937344": "4208137344", "4213337488": "4210937488"}))
+    zc_b = pd.DataFrame({"zcta": ["17842"], "county": ["42081"], "pop2020": [1]})
+    new, work = propose(a, pd.DataFrame(columns=["uid", "geoid", "role", "geo_level", "geo_precision", "method"]),
+                        counties, "2026-12-01", MunicipalIndex(PLACES, cous), None, zc_b)
+    prim = new[new.role == "primary"].set_index("uid")
+    # row 0: no ZIP, county text Lycoming -> Lycoming's Jackson township
+    assert prim.loc[a.loc[0, "uid"], ["geoid", "method"]].tolist() == ["4208137344", "auto_county_hint"]
+    # row 1: ZIP unknown, no county text -> stays ambiguous
+    assert a.loc[1, "uid"] in set(work["uid"])
+    # row 2: ZIP says Lycoming, COUNTY says Snyder -> ZIP wins, flagged for review
+    assert prim.loc[a.loc[2, "uid"], ["geoid", "method"]].tolist() == ["4208137344", "auto_zip"]
+    assert propose.review["uid"].tolist() == [a.loc[2, "uid"]]

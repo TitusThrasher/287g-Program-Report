@@ -11,8 +11,10 @@ Order of precedence:
   4. ICE State                          -> statewide
   5. school-district police name        -> school_district
   6. constable / precinct / ward marshal -> sub_county
-  7. ICE County                         -> county
-  8. ICE Municipality                   -> municipal
+  7. regional / cooperative / metro PD  -> regional (member towns listed by hand)
+  8. "<X> County Police Department"     -> county
+  9. ICE County                         -> county
+ 10. ICE Municipality                   -> municipal
 Town and city marshals (Texas, Indiana) stay municipal: they cover the town.
 Township detection needs the county-subdivision Gazetteer and happens in the
 linker, not here.
@@ -32,6 +34,8 @@ CORRECTIONS = re.compile(
     re.I,
 )
 SCHOOL_PD = re.compile(r"public schools|school district|\bisd\b|independent school", re.I)
+REGIONAL = re.compile(r"\bregional police|police cooperative|metropolitan police", re.I)
+COUNTY_POLICE = re.compile(r"\bcounty police department\b", re.I)
 SUB_COUNTY = re.compile(r"\bconstables?\b|\bprecinct\b|\bward \d+ marshal|justice of the peace", re.I)
 
 
@@ -62,6 +66,10 @@ def _rule(row) -> tuple[str, str]:
         return "school_district", "rule:school_name"
     if SUB_COUNTY.search(name):
         return "sub_county", "rule:sub_county_name"
+    if REGIONAL.search(name):
+        return "regional", "rule:regional_name"
+    if COUNTY_POLICE.search(name):
+        return "county", "rule:county_police_name"
     if ice_type == "County":
         return "county", "rule:ice_county"
     return "municipal", "rule:ice_municipality"

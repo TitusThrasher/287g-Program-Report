@@ -35,6 +35,7 @@ To correct a link, append a new row with `method` = override and evidence. Don't
 | county, municipal, township, judicial_district, regional | Yes | Sheriffs cover the whole county. JEM covers the county jail catchment. Prosecutor offices count (decided Dec 1, 2026). |
 | school_district, campus, airport | No (overlay) | Drawn as their own outline, with their own panel |
 | statewide, state_corrections, territory | No (badge) | Shown as a count on the state or territory. State DOC JEM is about state custody, not the county-jail rule. |
+| regional | Yes, once member towns or counties are listed | Regional departments, police cooperatives, Las Vegas Metro. `serves` links to each member. |
 | sub_county | No (upper bound only) | Constables, precincts, ward marshals: linked `contained_in` their county with `sub_county_unplaced` (methodology s8.6). Town marshals stay municipal. |
 
 ## Keys
@@ -55,6 +56,21 @@ Pull scripts only download. They write to `raw/<source>/<vintage>/<fetch-date>/`
 
 In GitHub, run the **pull geography (manual)** workflow. It needs a `CENSUS_API_KEY` repository secret for the ACS and block-population parts (free from api.census.gov/data/key_signup.html).
 
+## Building the block table
+
+```bash
+python -m pipeline.build_blocks --grf raw/blocks/grf/2025/<date> --pl raw/blocks/pl2020/2020/<date> --out build/geo
+```
+
+This writes one Parquet file per state to `build/geo/blocks/` (8.28 million blocks, not committed). Two small lookup tables go to `geo/derived/` (committed): `place_county.csv` and `zcta_county.csv`. Each state's 2020 total must equal the PL 94-171 total exactly, or the build exits non-zero. A split block's 2020 population is divided among its parts by land area.
+
+## How the linker decides
+
+1. **Counties:** name within the state; spaces ignored; Virginia independent cities when no county of that name exists; loose matches need "County", "Parish" or "Borough" after the name.
+2. **Cities, towns, townships:** incorporated places first (CDPs never match), then functioning county subdivisions. A trailing "Township" flips that order. Spelling variants are matched (-boro/-borough, -burg/-burgh, Saint/St.).
+3. **Several same-named places or townships:** the agreement's ZIP picks the one in the right county (`auto_zip`), else its `COUNTY` text or a " - County" suffix (`auto_county_hint`). Neither ever makes a match on its own. When the ZIP and the county text disagree, the ZIP is used and the row goes to `review.csv`.
+4. **Everything else goes to `worklist.csv`** with the candidate GEOIDs. Resolve it with override rows that carry evidence.
+
 ## Running
 
 ```bash
@@ -62,8 +78,10 @@ pip install -r requirements.txt
 python -m pytest tests/ -q
 python -m pipeline.link_geo \
   --agreements data/active-agreements/Nov-18-2026-Active.csv \
-  --counties raw/gazetteer/2024/<fetch-date>/2024_Gaz_counties_national.txt \
+  --counties raw/gazetteer/2024/<fetch-date>/2024_Gaz_counties_national.zip \
+  --places   raw/gazetteer/2024/<fetch-date>/2024_Gaz_place_national.zip \
+  --cousubs  raw/gazetteer/2024/<fetch-date>/2024_Gaz_cousubs_national.zip \
   --out build/geo            # add --write to append proposed links
 ```
 
-Without `--counties` the linker still classifies every agreement and links state-level and seeded custom-ID agencies. It writes `classified.csv`, `proposed_links.csv`, `worklist.csv` and `gates.txt` to `build/geo/`.
+Without `--counties` the linker still classifies every agreement and links state-level and seeded custom-ID agencies. It writes `classified.csv`, `proposed_links.csv`, `worklist.csv`, `review.csv` and `gates.txt` to `build/geo/`. Add `--places` and `--cousubs` (2024 Gazetteer place and county subdivision files) to match city and township agencies.

@@ -21,7 +21,7 @@ GEO_LEVELS = {
 }
 ROLES = {"primary", "serves", "contained_in"}
 PRECISIONS = {"exact", "partial", "sub_county_unplaced", "state_only"}
-METHODS = {"auto_name", "auto_zip", "auto_point", "override", "seed"}
+METHODS = {"auto_name", "auto_zip", "auto_county_hint", "auto_point", "override", "seed"}
 
 # One link is identified by these; the latest `added` row per key wins.
 LINK_KEY = ["uid", "geoid", "role"]

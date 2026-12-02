@@ -89,7 +89,10 @@ def cov_le_county(coverage: pd.DataFrame) -> Gate:
 
 def block_closure(blocks: pd.DataFrame) -> Gate:
     dup = blocks[blocks["block_id"].duplicated(keep=False)]
-    bad_county = blocks[blocks["county"].str[:5] != blocks["block_id"].str[:5]]
+    # Compare with the 2020 county in the block ID. Current county can differ
+    # (Connecticut's planning regions replaced its counties as county equivalents).
+    ref = blocks["tab_county"] if "tab_county" in blocks.columns else blocks["county"]
+    bad_county = blocks[ref.str[:5] != blocks["block_id"].str[:5]]
     bad = pd.concat([dup, bad_county]).drop_duplicates("block_id")
     return _gate("block_closure", HARD, bad, "each block appears once, inside its own county",
                  "{n} blocks are duplicated or assigned outside their county", ["block_id", "county"])

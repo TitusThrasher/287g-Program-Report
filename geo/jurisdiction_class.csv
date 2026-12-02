@@ -34,3 +34,10 @@ OKLAHOMA,Office of The District Attorney - Eighth District,judicial_district,,,I
 TEXAS,Johnson County District Attorney's Office,county,Johnson,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,ICE TYPE is State
 TEXAS,Dalworthington Gardens Department of Public Safety,municipal,,,data/Unique-Jurisdiction-Agencies.md@6e858dd,2026-12-01,ICE TYPE is State; corrected per report note
 FLORIDA,Lee County Port Authority Police,airport,,,ICE list Nov-18-2026 (not in Unique-Jurisdiction-Agencies.md),2026-12-01,"ICE TYPE is County; the authority runs more than one airport, confirm FAA IDs before adding custom_id"
+FLORIDA,Jacksonville Sheriff's Office,county,Duval,,https://www.jaxsheriff.org/Sheriffs-Office/History.aspx,2026-12-01,Consolidated city-county (1968); sheriff of Duval County. Also gets a place link to Jacksonville when the place matcher lands.
+OKLAHOMA,Okfusfee County Sheriff's Office,county,Okfuskee,,https://oklahoma.gov/cleet/peace-officers-training/peace-officer-jobs/southeast-region-peace-officer-jobs/okemah---okfuskee-county-sheriff-s-office---patrol-deputy---post.html,2026-12-01,ICE typo for Okfuskee
+INDIANA,Shirley Police Department,municipal,,,ICE list Nov-18-2026,2026-12-01,ICE TYPE is County; city/town department
+WYOMING,Shoshoni Police Department,municipal,,,ICE list Nov-18-2026,2026-12-01,ICE TYPE is County; city/town department
+TEXAS,Stamford Police Department,municipal,,,ICE list Nov-18-2026,2026-12-01,ICE TYPE is County; city/town department
+VIRGINIA,Gordonsville Department of Public Safety,municipal,,,ICE list Nov-18-2026,2026-12-01,ICE TYPE is County; city/town department
+NORTH CAROLINA,Fayetteville Police Department,municipal,,,ICE list Nov-18-2026,2026-12-01,ICE TYPE is County; city/town department
