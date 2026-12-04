@@ -125,6 +125,7 @@ The highway patrol agencies in **7** states:
 | **Nebraska** State Patrol | TFM |	8/28/2025 |
 | **Texas** Highway Patrol, Department of Public Safety | TFM |	11/3/2025 |
 | **North Carolina** State Highway Patrol | TFM |	9/27/2026 |
+| **Arkansas** Highway Patrol | TFM | 12/2/2026 |
 
 ---
 
@@ -194,6 +195,7 @@ The attorneys general offices in **5** states/territories (Texas, Mississippi, G
 | **Florida** | Fish & Wildlife Conservation Commission | TFM | 2/14/2025 |
 | **Louisiana** | Department of Wildlife & Fisheries | TFM | 5/20/2025 |
 | **Mississippi** | Department of Wildlife Fisheries and Parks | TFM | 6/29/2026 |
+| **New Hampshire** | Fish and Game Department | TFM | 12/2/2026 |
 
 ---
 
@@ -204,9 +206,9 @@ The attorneys general offices in **5** states/territories (Texas, Mississippi, G
 | **Florida** | State Guard | TFM | 3/19/2025 |
 | **Florida** | National Guard | TFM | 4/2/2025 |
 | **Texas** | National Guard | TFM | 4/10/2025 |
-| **Louisiana** | Military Department | TFM | 5/20/2025
+| **Louisiana** | Military Department | TFM | 5/20/2025 |
 | **West Virginia** | National Guard | TFM | 6/11/2025 |
-| **Arkansas** | National Guard | TFM | 11/4/2025
+| **Arkansas** | National Guard | TFM | 11/4/2025 |
 
 ---
 
@@ -256,7 +258,7 @@ The attorneys general offices in **5** states/territories (Texas, Mississippi, G
 | **State** | 🔗 Prisons |	🚓 Hwy Patrol | 👮 State Police |	🛡️ DPS/DHS |	⚖️ AGs & Prosecutors |	🐟 Fish & Wildlife |	🪖 National Guard |	🚭 Drug Task Forces |	🔎 Crim. Invest. |	🍺 Regulators |
 | ---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Florida** | ✓ | ✓ | ✓ | - | 2 | ✓ | ✓ </br>(+ State Guard) |	- | 1	| 5 |
-| **Arkansas** | ✓ | - | ✓ | ✓ | 3 | - | ✓ | 1 | 1 | - |
+| **Arkansas** | ✓ | ✓ | ✓ | ✓ | 3 | - | ✓ | 1 | 1 | - |
 | **Louisiana**  | ✓ | - | ✓ | - | 1 | ✓ | ✓ | - | - | 2 |
 | **Mississippi** | ✓ | - | - | ✓ | 1 | ✓ | - | - | - | 1 |
 | **Texas** | - | ✓ | - | - | 3 | - | ✓ | - | 1 | - |
@@ -283,7 +285,7 @@ The attorneys general offices in **5** states/territories (Texas, Mississippi, G
 | **Iowa** | - | - | - | ✓ | - | - | - | - | - | - |
 | **Kansas** | - | - | - | ✓ | - | - | - | - | 1 | - |
 | **North Dakota** | - | - | - | - | - | - | - | 1 | - |
-| **New Hampshire** | - | - | ✓ | - | - | - | - | - | - | - |
+| **New Hampshire** | - | - | ✓ | - | - | ✓ | - | - | - | - |
 | **Wyoming** | - | ✓ | - | - | - | - | - | - | - | - |
 
 
