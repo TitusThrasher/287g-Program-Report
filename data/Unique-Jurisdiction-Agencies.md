@@ -65,6 +65,7 @@ As of November 27, 2026, there are **4** airport police departments in **Florida
 | Sanford Airport Police Department | [Sanford, FL 32773](https://flysfb.com/) | 5/13/2025 |
 | Sarasota Manatee Airport Authority Police Department | [Sarasota, FL 34243](https://flysrq.com/) | 6/11/2025 |
 | Lee County Port Authority Police | [Fort Myers, FL 33913](https://www.lcpapolice.com/) | 7/2/2025 |
+| Florence Regional Airport Police Department | [Florence SC 29506](https://flyflo.com/administration/airport-administration/leadership/) | 12/8/2026 |
 
 ---
 
